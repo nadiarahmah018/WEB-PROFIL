@@ -1,0 +1,182 @@
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { navLinks, profile } from '../data/portfolioData.js'
+
+function ThemeToggle() {
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light')
+    } catch {
+      // penyimpanan diblokir: tema tetap berganti, hanya tidak diingat
+    }
+  }, [isDark])
+
+  const label = isDark ? 'Aktifkan Light Mode' : 'Aktifkan Dark Mode'
+
+  return (
+    <button
+      type="button"
+      onClick={() => setIsDark((v) => !v)}
+      aria-label={label}
+      title={label}
+      className="btn btn-ghost h-10 w-10 shrink-0 p-0!"
+    >
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+        {isDark ? (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+          </>
+        ) : (
+          <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />
+        )}
+      </svg>
+    </button>
+  )
+}
+
+function useActiveSection() {
+  const [active, setActive] = useState(navLinks[0].id)
+
+  useEffect(() => {
+    const update = () => {
+      let current = navLinks[0].id
+      for (const { id } of navLinks) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 140) current = id
+      }
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      setActive(atBottom ? navLinks.at(-1).id : current)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  return active
+}
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const active = useActiveSection()
+  const headerRef = useRef(null)
+  const mobileMenuRef = useRef(null)
+
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { y: -22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform' },
+      )
+    }, headerRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  useEffect(() => {
+    const menu = mobileMenuRef.current
+    if (!menu) return
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) {
+      menu.style.display = open ? 'grid' : 'none'
+      return
+    }
+
+    gsap.killTweensOf(menu)
+    if (open) {
+      menu.style.display = 'grid'
+      gsap.fromTo(
+        menu,
+        { opacity: 0, y: -10, scale: 0.98 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: 'power2.out' },
+      )
+    } else {
+      gsap.to(menu, {
+        opacity: 0,
+        y: -8,
+        scale: 0.98,
+        duration: 0.18,
+        ease: 'power2.in',
+        onComplete: () => {
+          if (mobileMenuRef.current) mobileMenuRef.current.style.display = 'none'
+        },
+      })
+    }
+  }, [open])
+
+  const links = navLinks.map(({ id, label }) => (
+    <li key={id}>
+      <a
+        href={`#${id}`}
+        onClick={() => setOpen(false)}
+        aria-current={active === id ? 'location' : undefined}
+        className={`block rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
+          active === id
+            ? 'bg-accent text-on-accent shadow-sm'
+            : 'text-muted hover:bg-surface-2 hover:text-ink'
+        }`}
+      >
+        {label}
+      </a>
+    </li>
+  ))
+
+  return (
+    <header
+      ref={headerRef}
+      className="pointer-events-none fixed top-4 left-0 right-0 z-50 flex flex-col items-center px-4"
+    >
+      <nav
+        className="pointer-events-auto glass-pill flex w-full max-w-4xl items-center justify-between gap-3 rounded-full border border-line bg-surface-2/85 px-4 py-2 shadow-lg dark:bg-surface/85"
+        aria-label="Navigasi utama"
+      >
+        <a
+          href="#profil"
+          className="flex items-center gap-2 font-heading text-sm font-extrabold tracking-tight text-accent-text sm:text-base whitespace-nowrap"
+        >
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-bold text-on-accent">
+            NR
+          </span>
+          <span>{profile.name}</span>
+        </a>
+
+        <div className="flex items-center gap-2">
+          <ul className="hidden items-center gap-1 lg:flex">{links}</ul>
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            className="btn btn-ghost inline-flex h-10 w-10 p-0! lg:hidden"
+          >
+            <span className="flex flex-col gap-1.5" aria-hidden="true">
+              <span className={`block h-0.5 w-4 bg-current transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
+              <span className={`block h-0.5 w-4 bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
+              <span className={`block h-0.5 w-4 bg-current transition-transform ${open ? '-translate-y-2 -rotate-45' : ''}`} />
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      <ul
+        ref={mobileMenuRef}
+        id="menu-mobile"
+        style={{ display: 'none' }}
+        className="pointer-events-auto glass-pill mt-2 w-full max-w-4xl grid-cols-2 gap-2 rounded-3xl border border-line bg-surface-2/95 p-3 shadow-xl dark:bg-surface/95 lg:hidden"
+      >
+        {links}
+      </ul>
+    </header>
+  )
+}

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --surface-2: #f5f0eb;
+  --accent: #7a141a;
+  --accent-text: #7a141a;
+  --on-accent: #f5f0eb;
+  --hero: #2b0a0d;
+  --hero-text: #f5f0eb;
+  --deep-maroon: #6b1d26;
+  --soft-rose: #eaa2a7;
+  --text: #1a0e0e;
+  --muted: #5c4949;
+  --line: rgb(26 14 14 / 0.15);
+  --dot: rgb(122 20 26 / 0.16);
+  --overlay: rgb(255 255 255 / 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0a0606;
+  --surface: #2b0a0d;
+  --surface-2: #3a0d12;
+  --accent: #7a141a;
+  --accent-text: #eaa2a7;
+  --on-accent: #f5f0eb;
+  --hero: #f2ebe5;
+  --hero-text: #1a0e0e;
+  --deep-maroon: #6b1d26;
+  --soft-rose: #eaa2a7;
+  --text: #f5f0eb;
+  --muted: #c4b3b0;
+  --line: rgb(255 255 255 / 0.15);
+  --dot: rgb(255 255 255 / 0.09);
+  --overlay: rgb(10 6 6 / 0.25);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-hero: var(--hero);
+  --color-hero-text: var(--hero-text);
+  --color-deep-maroon: var(--deep-maroon);
+  --color-soft-rose: var(--soft-rose);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    @apply font-heading;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+}
+
+@utility dot-pattern {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[background-color,border-color,box-shadow,color] duration-300 ease-out;
+}
+@utility btn-primary {
+  @apply bg-accent text-on-accent hover:bg-deep-maroon;
+}
+@utility btn-ghost {
+  @apply border border-line hover:bg-surface-2;
+}
+@utility card {
+  @apply rounded-3xl border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-500 ease-out;
+}
+@utility pill {
+  @apply rounded-full border border-line bg-surface-2 px-3 py-1 text-sm;
+}
+
+.glass-pill {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+@keyframes frameSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-frame-spin {
+  animation: frameSpin 20s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-counter-spin {
+  animation: frameSpin 20s linear infinite reverse;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-frame-spin,
+  .orbit-counter-spin {
+    animation: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
