@@ -11,9 +11,8 @@ export const profile = {
   city: 'Samarinda',
   photo: '/foto_profile.png' || placeholder('NR', 800, 1000),
   github: 'https://github.com/nadiarahmah018',
-  linkedin: 'https://linkedin.com/in/nadia-rahmah-51075645',
-  whatsapp: '+62 831 1626 2390',
-  instagram: 'ndiarahmah08',
+  linkedin: 'https://linkedin.com/in/nadia-rahmah-510756457',
+  instagram: 'ndiarhmh_',
   email: 'nadiarahmah08i2@gmail.com',
 }
 
@@ -33,10 +32,10 @@ export const highlights = [
 ]
 
 export const skillGroups = [
-  { title: 'Bahasa & Web', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Python', 'C++', 'Java', 'Dart', 'VB.NET'] },
-  { title: 'Mobile & UI/UX', items: ['Flutter', 'Figma', 'Canva', 'Tailwind CSS', 'React (dasar)'] },
-  { title: 'Data & ML', items: ['Google Colab', 'Jupyter Notebook', 'MobileNetV2 / CNN', 'K-Means'] },
-  { title: 'Tools & Lainnya', items: ['Git', 'GitHub', 'MySQL', 'VirtualBox (Ubuntu Linux)'] },
+  { title: 'Bahasa Pemrograman', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Python', 'C++', 'Java', 'Dart'] },
+  { title: 'Framework & Teknologi', items: ['Flutter', 'Tailwind CSS', 'React (dasar)'] },
+  { title: 'Tools', items: ['Git', 'GitHub', 'Visual Studio Code', 'Laragon', 'MySQL', 'Figma', 'VirtualBox (Ubuntu Linux)', 'Google Colab'] },
+  { title: 'Soft Skills', items: ['Inisiatif', 'Kerja sama tim', 'Kemauan belajar'] },
 ]
 
 export const projectFilters = ['Semua', 'Web', 'Mobile', 'ML/AI']
@@ -47,9 +46,9 @@ export const projects = [
     category: 'Mobile',
     role: 'Mobile Developer',
     summary: 'Aplikasi mobile pemesanan kopi dengan antarmuka checkout dan integrasi Git.',
-    stack: ['Flutter', 'Dart', 'Git'],
+    stack: ['Flutter', 'Dart', 'Git', 'Firebase'],
     image: '/AppKopiKita.png',
-    link: profile.github,
+    link: 'https://github.com/ORU25/KopiKita',
   },
   {
     title: 'UNMUL Peduli',
@@ -58,7 +57,7 @@ export const projects = [
     summary: 'Platform web dengan dokumentasi project charter, WBS, EVM, dan kebutuhan sistem.',
     stack: ['Charter', 'WBS', 'EVM', 'Kebutuhan Sistem'],
     image: '/WebUnmulPeduli.png' || placeholder('UNMUL Peduli'),
-    link: profile.github,
+    link: 'https://unmul-peduli.vercel.app/',
   },
   {
     title: 'Kampoeng Jalak Bali',
@@ -67,7 +66,7 @@ export const projects = [
     summary: 'Website profil dan promosi Kampoeng Jalak Bali.',
     stack: ['HTML', 'CSS', 'JavaScript', 'PHP'],
     image: '/WebKJB.png' || placeholder('Jalak Bali'),
-    link: profile.github,
+    link: 'https://www.kampoengjalakbali.com/',
   },
   {
     title: 'Klasifikasi RealWaste & Berry CNN',
@@ -76,7 +75,7 @@ export const projects = [
     summary: 'Eksperimen klasifikasi citra sampah (RealWaste) dan buah beri dengan CNN.',
     stack: ['Python', 'Google Colab', 'MobileNetV2 / CNN'],
     image: '/BerryML.png' || placeholder('CNN'),
-    link: profile.github,
+    link: 'https://berryvission.streamlit.app/',
   },
 ]
 
@@ -94,13 +93,7 @@ export const experience = {
 }
 
 export const certificates = [
-  {
-    category: 'Publikasi / Riset',
-    title: 'Literasi Keuangan Digital dengan Money Lover',
-    year: '',
-    issuer: 'Dharma: Jurnal Pengabdian Masyarakat',
-    summary: 'Artikel pengabdian masyarakat tentang literasi keuangan digital bagi DWP Kemenperin UPT Samarinda.',
-  },
+
   {
     category: 'Pengalaman / Lab',
     title: 'Asisten Laboratorium Sistem Operasi',

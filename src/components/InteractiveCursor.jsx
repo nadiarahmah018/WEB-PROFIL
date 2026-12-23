@@ -28,10 +28,10 @@ export default function InteractiveCursor() {
 
     gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 })
 
-    const dotX = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3.out' })
-    const dotY = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3.out' })
-    const ringX = gsap.quickTo(ring, 'x', { duration: 0.36, ease: 'power3.out' })
-    const ringY = gsap.quickTo(ring, 'y', { duration: 0.36, ease: 'power3.out' })
+    const dotX = gsap.quickTo(dot, 'x', { duration: 0, ease: 'power3.out' })
+    const dotY = gsap.quickTo(dot, 'y', { duration: 0, ease: 'power3.out' })
+    const ringX = gsap.quickTo(ring, 'x', { duration: 0.28, ease: 'power3.out' })
+    const ringY = gsap.quickTo(ring, 'y', { duration: 0.28, ease: 'power3.out' })
 
     let visible = false
 
@@ -105,7 +105,7 @@ export default function InteractiveCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-71 h-2.5 w-2.5 rounded-full bg-accent transition-transform duration-150 dark:bg-soft-rose will-change-transform ${
+        className={`pointer-events-none fixed top-0 left-0 z-71 h-2.5 w-2.5 rounded-full bg-accent transition-opacity duration-1 dark:bg-soft-rose will-change-transform ${
           mode === 'link' ? 'scale-75' : 'scale-100'
         }`}
       />

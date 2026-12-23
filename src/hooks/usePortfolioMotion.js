@@ -20,6 +20,43 @@ export function usePortfolioMotion(rootRef, filterKey) {
     }
 
     const ctx = gsap.context(() => {
+   const contactStack = root.querySelector('[data-contact-stack]')
+const contactRows = Array.from(root.querySelectorAll('[data-contact-row]'))
+if (contactStack && contactRows.length) {
+  ScrollTrigger.create({
+    trigger: contactStack,
+    start: 'top 86%',
+    once: true,
+    onEnter: () => {
+      // 1. Rekam posisi awal (horizontal)
+      const firstRects = contactRows.map((el) => el.getBoundingClientRect())
+
+      // 2. Ubah ke vertikal & buka kartu dari atas
+      contactStack.classList.add('is-vertical')
+      contactStack.classList.add('is-expanded')
+
+      // 3. Animasi FLIP ke posisi vertikal baru
+      const lastRects = contactRows.map((el) => el.getBoundingClientRect())
+      contactRows.forEach((el, i) => {
+        const dx = firstRects[i].left - lastRects[i].left
+        const dy = firstRects[i].top - lastRects[i].top
+        gsap.fromTo(
+          el,
+          { x: dx, y: dy },
+          {
+            x: 0,
+            y: 0,
+            duration: 0.75,
+            delay: i * 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          },
+        )
+      })
+    },
+  })
+}
+      
       // 1. Hero entrance (pasti kelihatan saat buka)
       gsap.fromTo(
         '[data-hero]',

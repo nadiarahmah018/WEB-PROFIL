@@ -67,7 +67,7 @@ function Hero() {
   return (
     <section
       id="profil"
-      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20"
+      className="relative overflow-hidden pt-32 pb-24 md:pt-50 md:pb-32"
     >
       <div className="mx-auto flex max-w-6xl flex-col-reverse items-center gap-10 px-4 sm:px-6 md:flex-row md:justify-between">
         <div className="max-w-xl">
@@ -79,9 +79,8 @@ function Hero() {
           <TypingRoleLoop />
 
           <p data-hero className="mt-6 text-lg leading-relaxed text-muted">
-            Saya mahasiswa Informatika Universitas Mulawarman yang senang membangun antarmuka
-            yang rapi dan mudah digunakan. Saat ini saya terus belajar pengembangan web,
-            mobile, dan machine learning.
+            Mahasiswa semester 5 S1 Informatika Universitas Mulawarman dengan minat pada
+            pengembangan website, aplikasi mobile, dan machine learning.
           </p>
           <div data-hero className="mt-8 flex flex-wrap gap-3">
             <a href="#proyek" className="btn btn-primary">Lihat Proyek</a>
@@ -244,18 +243,11 @@ function Contact() {
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
-  const [copyStatus, setCopyStatus] = useState('')
 
   const linkedinUrl = profile.linkedin
     ? profile.linkedin.startsWith('http')
       ? profile.linkedin
       : `https://${profile.linkedin}`
-    : ''
-
-  const whatsappUrl = profile.whatsapp
-    ? profile.whatsapp.startsWith('http')
-      ? profile.whatsapp
-      : `https://wa.me/${profile.whatsapp.replace(/\D/g, '')}`
     : ''
 
   const instagramUrl = profile.instagram
@@ -264,33 +256,17 @@ function Contact() {
       : `https://instagram.com/${profile.instagram.replace(/^@/, '')}`
     : ''
 
-  const copyEmail = async () => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(profile.email)
-      } else {
-        const temp = document.createElement('textarea')
-        temp.value = profile.email
-        temp.setAttribute('readonly', '')
-        temp.style.position = 'fixed'
-        temp.style.opacity = '0'
-        document.body.appendChild(temp)
-        temp.select()
-        document.execCommand('copy')
-        document.body.removeChild(temp)
-      }
-      setCopyStatus('Email tersalin!')
-    } catch {
-      setCopyStatus('Gagal menyalin. Salin manual alamat di atas.')
-    }
-  }
+  const emailUrl = profile.email
+    ? `mailto:${profile.email.trim()}?subject=${encodeURIComponent('Pesan dari portofolio')}`
+    : ''
 
-  const iconLinks = [
-    {
+  const contactItems = [
+    emailUrl && {
       key: 'email',
-      label: 'Salin email',
-      type: 'button',
-      onClick: copyEmail,
+      label: 'EMAIL',
+      value: profile.email,
+      href: emailUrl,
+      external: false,
       icon: (
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -298,21 +274,10 @@ function Contact() {
         </svg>
       ),
     },
-    whatsappUrl && {
-      key: 'whatsapp',
-      label: 'WhatsApp',
-      href: whatsappUrl,
-      external: true,
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M20 11.5A8 8 0 0 1 8.4 18.6L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z" />
-          <path d="M9.5 9.2c.2-.5.4-.5.8-.5h.6c.2 0 .5 0 .6.4l.8 1.8c.1.3.1.5-.1.7l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.2.4-.2.7-.1l1.8.8c.4.1.4.4.4.6v.6c0 .4 0 .6-.5.8-.5.2-1.5.5-3.2-.3-1.7-.8-3.1-2.2-3.9-3.9-.8-1.7-.5-2.7-.3-3.2Z" />
-        </svg>
-      ),
-    },
     instagramUrl && {
       key: 'instagram',
-      label: 'Instagram',
+      label: 'INSTAGRAM',
+      value: `@${profile.instagram.replace(/^@/, '')}`,
       href: instagramUrl,
       external: true,
       icon: (
@@ -323,25 +288,27 @@ function Contact() {
         </svg>
       ),
     },
-    profile.github && {
-      key: 'github',
-      label: 'GitHub',
-      href: profile.github,
-      external: true,
-      icon: (
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-        </svg>
-      ),
-    },
     linkedinUrl && {
       key: 'linkedin',
-      label: 'LinkedIn',
+      label: 'LINKEDIN',
+      value: linkedinUrl.replace(/^https?:\/\//, ''),
       href: linkedinUrl,
       external: true,
       icon: (
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
           <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-2.82-1.5-4.13-3.51-4.13-1.62 0-2.34.89-2.75 1.51V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.87 1.02 1.87 2.51V19.5h3.38v-6.48Z" />
+        </svg>
+      ),
+    },
+    profile.github && {
+      key: 'github',
+      label: 'GITHUB',
+      value: profile.github.replace(/^https?:\/\//, ''),
+      href: profile.github,
+      external: true,
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
         </svg>
       ),
     },
@@ -367,99 +334,102 @@ function Contact() {
 
   return (
     <section id="kontak" data-section className="border-t border-line py-14">
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div data-anim className="space-y-4 lg:col-span-5">
+      <div className="grid gap-x-8 gap-y-5 lg:grid-cols-12 lg:items-start">
+        {/* Baris kiri: judul + deskripsi */}
+        <div data-anim className="space-y-3 lg:col-span-5">
           <h2 className="text-3xl font-extrabold tracking-tight">Mari Berkolaborasi</h2>
           <p className="max-w-md text-sm leading-relaxed text-muted">
             Terbuka untuk diskusi proyek web, mobile, UI/UX, atau eksperimen ML.
           </p>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {iconLinks.map((item) =>
-              item.type === 'button' ? (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={item.onClick}
-                  aria-label={item.label}
-                  title={item.label}
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-line bg-surface text-current transition hover:border-deep-maroon hover:bg-deep-maroon hover:text-white"
-                >
-                  {item.icon}
-                </button>
-              ) : (
-                <a
-                  key={item.key}
-                  href={item.href}
-                  target={item.external ? '_blank' : undefined}
-                  rel={item.external ? 'noreferrer' : undefined}
-                  aria-label={item.label}
-                  title={item.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-current transition hover:border-deep-maroon hover:bg-deep-maroon hover:text-white"
-                >
-                  {item.icon}
-                </a>
-              ),
-            )}
-          </div>
-
-          <p className="break-all text-xs text-muted">{profile.email}</p>
-          {copyStatus && (
-            <p role="status" className="text-xs font-medium text-accent-text">
-              {copyStatus}
-            </p>
-          )}
         </div>
 
+        {/* Spacer di desktop supaya kolom kanan tidak sejajar dengan judul */}
+        <div className="hidden lg:block lg:col-span-7" aria-hidden="true" />
+
+        {/* Kiri bawah: daftar kontak */}
+        <div data-anim className="lg:col-span-5">
+          <div data-contact-stack className="contact-stack">
+            {contactItems.map((item) => (
+              <a
+                key={item.key}
+                data-contact-row
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noreferrer' : undefined}
+                aria-label={item.label}
+                className="contact-row-card group"
+              >
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent-text transition group-hover:bg-deep-maroon group-hover:text-on-accent dark:bg-soft-rose/15">
+                  {item.icon}
+                </span>
+                <span className="contact-row-meta text-left">
+                  <div>
+                    <span className="block text-[10px] font-semibold tracking-[0.18em] text-muted">
+                      {item.label}
+                    </span>
+                    <span className="block text-sm font-bold text-ink">
+                      {item.value}
+                    </span>
+                  </div>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Kanan bawah: form sejajar penuh dengan blok kartu kontak */}
         <form
           data-anim
           onSubmit={handleSubmit}
           noValidate
-          className="card grid gap-4 sm:grid-cols-2 lg:col-span-7"
+          className="card flex flex-col justify-between gap-4 p-6 lg:col-span-7 lg:min-h-full"
         >
-          <div>
-            <label htmlFor="name" className="mb-1.5 block text-xs font-semibold">Nama</label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              placeholder="Nama kamu"
-              value={form.name}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.name)}
-              className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm aria-invalid:border-accent-text"
-            />
-            {errors.name && <p className="mt-1 text-xs text-accent-text">{errors.name}</p>}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="mb-1.5 block text-xs font-semibold">Nama</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Nama kamu"
+                value={form.name}
+                onChange={handleChange}
+                aria-invalid={Boolean(errors.name)}
+                className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm aria-invalid:border-accent-text"
+              />
+              {errors.name && <p className="mt-1 text-xs text-accent-text">{errors.name}</p>}
+            </div>
+            <div>
+              <label htmlFor="email" className="mb-1.5 block text-xs font-semibold">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="nama@email.com"
+                value={form.email}
+                onChange={handleChange}
+                aria-invalid={Boolean(errors.email)}
+                className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm aria-invalid:border-accent-text"
+              />
+              {errors.email && <p className="mt-1 text-xs text-accent-text">{errors.email}</p>}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="message" className="mb-1.5 block text-xs font-semibold">Pesan</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                placeholder="Ceritakan singkat proyek atau pertanyaan..."
+                value={form.message}
+                onChange={handleChange}
+                aria-invalid={Boolean(errors.message)}
+                className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm aria-invalid:border-accent-text"
+              />
+              {errors.message && <p className="mt-1 text-xs text-accent-text">{errors.message}</p>}
+            </div>
           </div>
-          <div>
-            <label htmlFor="email" className="mb-1.5 block text-xs font-semibold">Email</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="nama@email.com"
-              value={form.email}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.email)}
-              className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm aria-invalid:border-accent-text"
-            />
-            {errors.email && <p className="mt-1 text-xs text-accent-text">{errors.email}</p>}
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="message" className="mb-1.5 block text-xs font-semibold">Pesan</label>
-            <textarea
-              id="message"
-              name="message"
-              rows={4}
-              placeholder="Ceritakan singkat proyek atau pertanyaan..."
-              value={form.message}
-              onChange={handleChange}
-              aria-invalid={Boolean(errors.message)}
-              className="w-full rounded-xl border border-line bg-bg px-3.5 py-2.5 text-sm aria-invalid:border-accent-text"
-            />
-            {errors.message && <p className="mt-1 text-xs text-accent-text">{errors.message}</p>}
-          </div>
-          <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button type="submit" className="btn btn-primary">Kirim Email</button>
             {sent && (
               <p role="status" className="text-xs text-muted">

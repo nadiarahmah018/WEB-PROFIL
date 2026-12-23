@@ -32,9 +32,9 @@ export default function ProjectCard({ project }) {
               target="_blank"
               rel="noreferrer"
               className="btn btn-ghost text-xs"
-              aria-label={`Lihat repo ${title}`}
+              aria-label={`Lihat ${title}`}
             >
-              Lihat repo ↗
+              Lihat ↗
             </a>
           )}
           {demo && (
