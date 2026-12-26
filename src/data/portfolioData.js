@@ -32,10 +32,9 @@ export const highlights = [
 ]
 
 export const skillGroups = [
-  { title: 'Bahasa Pemrograman', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Python', 'C++', 'Java', 'Dart'] },
-  { title: 'Framework & Teknologi', items: ['Flutter', 'Tailwind CSS', 'React (dasar)'] },
-  { title: 'Tools', items: ['Git', 'GitHub', 'Visual Studio Code', 'Laragon', 'MySQL', 'Figma', 'VirtualBox (Ubuntu Linux)', 'Google Colab'] },
-  { title: 'Soft Skills', items: ['Inisiatif', 'Kerja sama tim', 'Kemauan belajar'] },
+  { title: 'Web & UI', items: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'React', 'Figma'],},
+  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'PHP', 'MySQL', 'Firebase'], },
+  { title: 'Data & Sistem', items: ['Python', 'Google Colab', 'Git/GitHub', 'Linux'], },
 ]
 
 export const projectFilters = ['Semua', 'Web', 'Mobile', 'ML/AI']
