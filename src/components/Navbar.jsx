@@ -10,7 +10,6 @@ function ThemeToggle() {
     try {
       localStorage.setItem('theme', isDark ? 'dark' : 'light')
     } catch {
-      // penyimpanan diblokir: tema tetap berganti, hanya tidak diingat
     }
   }, [isDark])
 
@@ -37,28 +36,46 @@ function ThemeToggle() {
     </button>
   )
 }
-
 function useActiveSection() {
   const [active, setActive] = useState(navLinks[0].id)
 
   useEffect(() => {
+    const firstEl = document.getElementById(navLinks[0].id)
+    const scroller =
+      firstEl?.closest('[data-scroll-container]') ||
+      document.querySelector('[data-scroll-container]') ||
+      null
     const update = () => {
+      const scrollerRect = scroller ? scroller.getBoundingClientRect() : null
+      const threshold = (scrollerRect ? scrollerRect.top : 0) + 140
+
       let current = navLinks[0].id
       for (const { id } of navLinks) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= 140) current = id
+        if (el && el.getBoundingClientRect().top <= threshold) {
+          current = id
+        }
       }
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+
+      const atBottom = scroller
+        ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4
+        : window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+
       setActive(atBottom ? navLinks.at(-1).id : current)
     }
     update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    const target = scroller || window
+    target.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update, { passive: true })
+
+    return () => {
+      target.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
 
   return active
 }
-
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const active = useActiveSection()

@@ -41,15 +41,11 @@ export default function Preloader({ onDone }) {
       return
     }
 
-    // Batas aman maksimal 4.8 detik agar tidak pernah mengunci halaman
     const safetyTimer = window.setTimeout(finish, 4800)
-
     const counter = { value: 0 }
     const tl = gsap.timeline({
       onComplete: finish,
     })
-
-    // Ayun lampu sorot
     const swingLeft = gsap.to(beamLeftRef.current, {
       rotation: 8,
       duration: 1.8,

@@ -54,7 +54,7 @@ export const projects = [
     category: 'Web',
     role: 'System Analyst',
     summary: 'Platform web dengan dokumentasi project charter, WBS, EVM, dan kebutuhan sistem.',
-    stack: ['Charter', 'WBS', 'EVM', 'Kebutuhan Sistem'],
+    stack: ['Charter', 'WBS', 'EVM', 'Kebutuhan Sistem', 'react'],
     image: '/WebUnmulPeduli.png' || placeholder('UNMUL Peduli'),
     link: 'https://unmul-peduli.vercel.app/',
   },
@@ -68,10 +68,10 @@ export const projects = [
     link: 'https://www.kampoengjalakbali.com/',
   },
   {
-    title: 'Klasifikasi RealWaste & Berry CNN',
+    title: 'Klasifikasi Berry CNN',
     category: 'ML/AI',
     role: 'Eksperimen ML',
-    summary: 'Eksperimen klasifikasi citra sampah (RealWaste) dan buah beri dengan CNN.',
+    summary: 'Eksperimen buah beri dengan CNN.',
     stack: ['Python', 'Google Colab', 'MobileNetV2 / CNN'],
     image: '/BerryML.png' || placeholder('CNN'),
     link: 'https://berryvission.streamlit.app/',
@@ -92,19 +92,25 @@ export const experience = {
 }
 
 export const certificates = [
-
   {
-    category: 'Pengalaman / Lab',
+    category: 'Pelatihan',
+    title: 'Memulai Pemrograman dengan Python',
+    year: '2024',
+    issuer: 'Dicoding Indonesia',
+    summary: 'Mempelajari dasar pemrograman Python, meliputi tipe data, percabangan, perulangan, array, matriks, fungsi, OOP, unit testing, dan penggunaan library Python.',
+  },
+  {
+    category: 'Pelatihan',
+    title: 'Enterprise Data Science in Practice',
+    year: '2026',
+    issuer: 'IBM SkillsBuild',
+    summary: 'Mempelajari penerapan data science dalam lingkungan perusahaan untuk mendukung analisis data dan pengambilan keputusan bisnis.',
+  },
+  {
+    category: 'Pengalaman',
     title: 'Asisten Laboratorium Sistem Operasi',
     year: 'Juli 2025 – Desember 2026',
     issuer: 'Laboratorium Informatika, Universitas Mulawarman',
     summary: 'Menyusun modul praktikum dan soal ujian (Deadlock & Storage Management), membimbing sesi lab mingguan, menangani kendala teknis mahasiswa, serta menilai posttest dan ujian akhir praktikum.',
-  },
-  {
-    category: 'Kegiatan & Pelatihan',
-    title: '',
-    year: '',
-    issuer: '', 
-    summary: '',
   },
 ]

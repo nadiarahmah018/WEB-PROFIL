@@ -8,7 +8,6 @@ export function usePortfolioMotion(rootRef, filterKey) {
   useEffect(() => {
     const root = rootRef?.current
     if (!root) return
-
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) {
       gsap.set(root.querySelectorAll('[data-anim], [data-hero]'), {
@@ -18,10 +17,53 @@ export function usePortfolioMotion(rootRef, filterKey) {
       })
       return
     }
-
     const prevDefaults = ScrollTrigger.defaults({ scroller: root })
-
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-hero]',
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        },
+      )
+      gsap.to('[data-float]', {
+        y: -14,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      })
+      const sections = Array.from(root.querySelectorAll('[data-section]'))
+      sections.forEach((section) => {
+        if (section.id === 'profil') return
+
+        const targets = Array.from(section.querySelectorAll('[data-anim]'))
+        if (!targets.length) return
+
+        gsap.set(targets, { opacity: 0, y: 58 })
+
+        ScrollTrigger.batch(targets, {
+          scroller: root,
+          start: 'top 86%',
+          batchMax: 3,
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              duration: 1.15,
+              stagger: { each: 0.18, ease: 'sine.out' },
+              ease: 'expo.out',
+              clearProps: 'transform',
+            })
+          },
+        })
+      })
       const contactStack = root.querySelector('[data-contact-stack]')
       const contactRows = Array.from(root.querySelectorAll('[data-contact-row]'))
       if (contactStack && contactRows.length) {
@@ -32,10 +74,8 @@ export function usePortfolioMotion(rootRef, filterKey) {
           once: true,
           onEnter: () => {
             const firstRects = contactRows.map((el) => el.getBoundingClientRect())
-
             contactStack.classList.add('is-vertical')
             contactStack.classList.add('is-expanded')
-
             const lastRects = contactRows.map((el) => el.getBoundingClientRect())
             contactRows.forEach((el, i) => {
               const dx = firstRects[i].left - lastRects[i].left
@@ -56,74 +96,8 @@ export function usePortfolioMotion(rootRef, filterKey) {
           },
         })
       }
-
-      gsap.fromTo(
-        '[data-hero]',
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        },
-      )
-
-      gsap.to('[data-float]', {
-        y: -14,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
-
-      root.querySelectorAll('[data-section]').forEach((section) => {
-        const items = section.querySelectorAll('[data-anim]')
-        if (!items.length) return
-
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform',
-            scrollTrigger: {
-              scroller: root,
-              trigger: section,
-              start: 'top 95%',
-              once: true,
-            },
-          },
-        )
-      })
-
-      const projectsGrid = root.querySelector('#proyek .grid')
-      if (projectsGrid) {
-        gsap.fromTo(
-          projectsGrid,
-          { y: 24 },
-          {
-            y: -24,
-            ease: 'none',
-            scrollTrigger: {
-              scroller: root,
-              trigger: '#proyek',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.6,
-            },
-          },
-        )
-      }
     }, rootRef)
-
-    const t = window.setTimeout(() => ScrollTrigger.refresh(), 100)
-
+    const t = window.setTimeout(() => ScrollTrigger.refresh(), 120)
     return () => {
       window.clearTimeout(t)
       ctx.revert()

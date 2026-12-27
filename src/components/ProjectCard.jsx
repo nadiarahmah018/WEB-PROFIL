@@ -1,5 +1,5 @@
 export default function ProjectCard({ project }) {
-  const href = project.url || project.repo || project.demo 
+  const href = project.url || project.repo || project.demo
   const isExternal = /^https?:\/\//.test(href)
 
   return (
@@ -10,7 +10,6 @@ export default function ProjectCard({ project }) {
       draggable={false}
       className="group relative flex aspect-[3/4.35] w-full flex-col rounded-xl bg-[#e4d2d0] p-4.5 shadow-[0_18px_36px_-16px_rgba(74,14,20,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_48px_-16px_rgba(122,20,26,0.65)] dark:bg-[#491820] dark:shadow-[0_22px_44px_-18px_rgba(0,0,0,0.85)]"
     >
-      {/* Shading 4 sisi bevel tanpa garis stroke */}
       <svg
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
@@ -23,9 +22,7 @@ export default function ProjectCard({ project }) {
         <polygon points="0,0 0,100 8,95.5 8,5.5" className="fill-[#fff6f5]/25 dark:fill-[#eaa2a7]/10" />
       </svg>
 
-      {/* Panel dalam ala light-box bioskop */}
       <div className="relative z-20 flex h-full w-full flex-col overflow-hidden rounded-sm bg-[#160609] p-2 shadow-[inset_0_0_0_1px_rgba(234,162,167,0.22),inset_0_8px_18px_rgba(0,0,0,0.85)]">
-        {/* Header NOW SHOWING */}
         <div className="mb-1.5 flex items-center justify-between border-b border-[#eaa2a7]/15 pb-1">
           <span className="h-1.5 w-1.5 rounded-full bg-[#eaa2a7]/80 shadow-[0_0_6px_rgba(234,162,167,0.8)]" aria-hidden="true" />
           <span className="text-[9px] font-bold tracking-[0.28em] uppercase text-[#f3d6d9]">
@@ -34,7 +31,6 @@ export default function ProjectCard({ project }) {
           <span className="h-1.5 w-1.5 rounded-full bg-[#eaa2a7]/80 shadow-[0_0_6px_rgba(234,162,167,0.8)]" aria-hidden="true" />
         </div>
 
-        {/* Poster */}
         <div className="relative flex flex-1 flex-col justify-end overflow-hidden rounded-xs">
           {project.image ? (
             <img
@@ -55,13 +51,11 @@ export default function ProjectCard({ project }) {
             />
           )}
 
-          {/* Refleksi kaca tipis */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-linear-to-tr from-transparent via-white/4 to-white/12"
           />
 
-          {/* Vignette bawah */}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-linear-to-t from-[#0e0306]/95 via-[#0e0306]/40 to-transparent"

@@ -133,7 +133,6 @@ const SKILL_BRANDS = {
   },
 }
 
-// Tiap section punya tinggi sama (1 layar penuh di desktop) & snap agar section lain tidak mengintip
 const SECTION_STAGE =
   'flex min-h-dvh w-full snap-start snap-always flex-col justify-center py-24'
 
@@ -442,7 +441,7 @@ function Education() {
     {
       key: 'education',
       side: 'right',
-      reel: 'TAKE 01 · EDU',
+      reel: 'TAKE 01',
       period: education.period,
       title: `${education.school} · ${education.city}`,
       subtitle: education.degree,
@@ -451,7 +450,7 @@ function Education() {
     {
       key: 'experience',
       side: 'left',
-      reel: 'TAKE 02 · LAB',
+      reel: 'TAKE 02',
       period: experience.period,
       title: experience.role,
       subtitle: experience.place,
@@ -552,16 +551,23 @@ function Certificates() {
       <div data-anim>
         <SectionHeading eyebrow="SCENE 04 · 00:55" title="SERTIFIKAT" />
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        {items.map((item) => (
-          <article key={item.title} data-anim className="card flex flex-col gap-3 hover:-translate-y-1 hover:shadow-md">
-            <p className="pill self-start text-xs font-semibold">{item.category}</p>
-            <h3 className="text-lg font-bold">{item.title}</h3>
-            <p className="text-sm font-medium text-accent-text">
-              {[item.year, item.issuer].filter(Boolean).join(' · ')}
-            </p>
-            <p className="text-sm leading-relaxed text-muted">{item.summary}</p>
-          </article>
+      <div className="divide-y divide-line border-y border-line">
+        {items.map((cert) => (
+          <div
+            key={cert.id}
+            data-anim
+            className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          >
+            <div className="min-w-0">
+              <h3 className="truncate text-sm font-medium text-ink sm:text-base">
+                {cert.title}
+              </h3>
+              <p className="text-xs text-muted">{cert.issuer}</p>
+            </div>
+            <span className="shrink-0 text-xs text-muted sm:text-sm">
+              {cert.year}
+            </span>
+          </div>
         ))}
       </div>
     </section>
@@ -581,17 +587,18 @@ function Contact() {
       : `https://instagram.com/${profile.instagram.replace(/^@/, '')}`
     : ''
 
-  const emailUrl = profile.email
-    ? `mailto:${profile.email.trim()}?subject=${encodeURIComponent('Pesan dari portofolio')}`
+  const emailAddress = profile.email?.trim() || ''
+  const emailUrl = emailAddress
+    ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}&su=${encodeURIComponent('Pesan dari portofolio')}`
     : ''
 
   const contactItems = [
     emailUrl && {
       key: 'email',
       label: 'EMAIL',
-      value: profile.email,
+      value: emailAddress,
       href: emailUrl,
-      external: false,
+      external: true,
       icon: (
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -719,7 +726,7 @@ export default function App() {
       <InteractiveCursor />
       <Navbar />
       <main
-        className={`relative z-10 mx-auto max-w-6xl px-4 transition-all duration-700 ease-out sm:px-6 ${
+        className={`relative z-10 mx-auto max-w-6xl px-4 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 ${
           isLoading ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
