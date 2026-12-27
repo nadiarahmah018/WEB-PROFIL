@@ -29,9 +29,6 @@ export default function InteractiveBackground() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Pola titik tipis */}
-      <div className="dot-pattern absolute inset-0 opacity-60 dark:opacity-45" />
-
       {/* Cahaya ambient statis di sudut biar tidak flat */}
       <div
         className="absolute -top-32 -left-32 h-128 w-lg rounded-full blur-3xl"

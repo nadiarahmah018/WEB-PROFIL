@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { navLinks, profile } from '../data/portfolioData.js'
+import { navLinks } from '../data/portfolioData.js'
 
 function ThemeToggle() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
@@ -119,7 +119,7 @@ export default function Navbar() {
         href={`#${id}`}
         onClick={() => setOpen(false)}
         aria-current={active === id ? 'location' : undefined}
-        className={`block rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
+        className={`block whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
           active === id
             ? 'bg-accent text-on-accent shadow-sm'
             : 'text-muted hover:bg-surface-2 hover:text-ink'
@@ -136,21 +136,11 @@ export default function Navbar() {
       className="pointer-events-none fixed top-4 left-0 right-0 z-50 flex flex-col items-center px-4"
     >
       <nav
-        className="pointer-events-auto glass-pill flex w-full max-w-4xl items-center justify-between gap-3 rounded-full border border-line bg-surface-2/85 px-4 py-2 shadow-lg dark:bg-surface/85"
+        className="pointer-events-auto glass-pill flex w-full max-w-4xl items-center justify-between gap-3 rounded-full border border-line bg-surface-2/85 px-4 py-2 shadow-lg dark:bg-surface/85 lg:w-fit lg:justify-center lg:gap-2 lg:p-1.5"
         aria-label="Navigasi utama"
       >
-        <a
-          href="#profil"
-          className="flex items-center gap-2 font-heading text-sm font-extrabold tracking-tight text-accent-text sm:text-base whitespace-nowrap"
-        >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-bold text-on-accent">
-            NR
-          </span>
-          <span>{profile.name}</span>
-        </a>
-
-        <div className="flex items-center gap-2">
-          <ul className="hidden items-center gap-1 lg:flex">{links}</ul>
+        <ul className="hidden items-center gap-0.5 lg:flex">{links}</ul>
+        <div className="flex w-full items-center justify-between lg:w-auto lg:justify-center lg:gap-2">
           <ThemeToggle />
           <button
             type="button"
@@ -158,7 +148,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="btn btn-ghost inline-flex h-10 w-10 p-0! lg:hidden"
+            className="btn btn-ghost inline-flex h-10 w-10 shrink-0 p-0! lg:hidden"
           >
             <span className="flex flex-col gap-1.5" aria-hidden="true">
               <span className={`block h-0.5 w-4 bg-current transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />

@@ -251,3 +251,10 @@
   background-image: radial-gradient(rgb(245 240 235 / 0.45) 0.6px, transparent 0.6px);
   background-size: 4px 4px;
 }
+.skill-chip:hover {
+  background-color: var(--brand-hover-bg);
+  border-color: var(--brand-color);
+  color: var(--brand-hover-text);
+  box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--brand-color) 70%, transparent);
+  transform: translateY(-1px);
+}
