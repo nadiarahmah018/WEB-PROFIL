@@ -19,45 +19,44 @@ export function usePortfolioMotion(rootRef, filterKey) {
       return
     }
 
+    const prevDefaults = ScrollTrigger.defaults({ scroller: root })
+
     const ctx = gsap.context(() => {
-   const contactStack = root.querySelector('[data-contact-stack]')
-const contactRows = Array.from(root.querySelectorAll('[data-contact-row]'))
-if (contactStack && contactRows.length) {
-  ScrollTrigger.create({
-    trigger: contactStack,
-    start: 'top 86%',
-    once: true,
-    onEnter: () => {
-      // 1. Rekam posisi awal (horizontal)
-      const firstRects = contactRows.map((el) => el.getBoundingClientRect())
+      const contactStack = root.querySelector('[data-contact-stack]')
+      const contactRows = Array.from(root.querySelectorAll('[data-contact-row]'))
+      if (contactStack && contactRows.length) {
+        ScrollTrigger.create({
+          scroller: root,
+          trigger: contactStack,
+          start: 'top 86%',
+          once: true,
+          onEnter: () => {
+            const firstRects = contactRows.map((el) => el.getBoundingClientRect())
 
-      // 2. Ubah ke vertikal & buka kartu dari atas
-      contactStack.classList.add('is-vertical')
-      contactStack.classList.add('is-expanded')
+            contactStack.classList.add('is-vertical')
+            contactStack.classList.add('is-expanded')
 
-      // 3. Animasi FLIP ke posisi vertikal baru
-      const lastRects = contactRows.map((el) => el.getBoundingClientRect())
-      contactRows.forEach((el, i) => {
-        const dx = firstRects[i].left - lastRects[i].left
-        const dy = firstRects[i].top - lastRects[i].top
-        gsap.fromTo(
-          el,
-          { x: dx, y: dy },
-          {
-            x: 0,
-            y: 0,
-            duration: 0.75,
-            delay: i * 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform',
+            const lastRects = contactRows.map((el) => el.getBoundingClientRect())
+            contactRows.forEach((el, i) => {
+              const dx = firstRects[i].left - lastRects[i].left
+              const dy = firstRects[i].top - lastRects[i].top
+              gsap.fromTo(
+                el,
+                { x: dx, y: dy },
+                {
+                  x: 0,
+                  y: 0,
+                  duration: 0.75,
+                  delay: i * 0.08,
+                  ease: 'power3.out',
+                  clearProps: 'transform',
+                },
+              )
+            })
           },
-        )
-      })
-    },
-  })
-}
-      
-      // 1. Hero entrance (pasti kelihatan saat buka)
+        })
+      }
+
       gsap.fromTo(
         '[data-hero]',
         { opacity: 0, y: 28 },
@@ -71,7 +70,6 @@ if (contactStack && contactRows.length) {
         },
       )
 
-      // 2. Continuous floating pada foto profil
       gsap.to('[data-float]', {
         y: -14,
         duration: 2.6,
@@ -80,7 +78,6 @@ if (contactStack && contactRows.length) {
         ease: 'sine.inOut',
       })
 
-      // 3. Scroll reveal per section (lebih toleran supaya tidak nyangkut di opacity 0)
       root.querySelectorAll('[data-section]').forEach((section) => {
         const items = section.querySelectorAll('[data-anim]')
         if (!items.length) return
@@ -96,6 +93,7 @@ if (contactStack && contactRows.length) {
             ease: 'power3.out',
             clearProps: 'transform',
             scrollTrigger: {
+              scroller: root,
               trigger: section,
               start: 'top 95%',
               once: true,
@@ -104,7 +102,6 @@ if (contactStack && contactRows.length) {
         )
       })
 
-      // 4. Parallax scrub saat scroll (pasti gerak mengikuti posisi scroll)
       const projectsGrid = root.querySelector('#proyek .grid')
       if (projectsGrid) {
         gsap.fromTo(
@@ -114,6 +111,7 @@ if (contactStack && contactRows.length) {
             y: -24,
             ease: 'none',
             scrollTrigger: {
+              scroller: root,
               trigger: '#proyek',
               start: 'top bottom',
               end: 'bottom top',
@@ -129,6 +127,7 @@ if (contactStack && contactRows.length) {
     return () => {
       window.clearTimeout(t)
       ctx.revert()
+      if (prevDefaults) ScrollTrigger.defaults(prevDefaults)
     }
   }, [rootRef, filterKey])
 }

@@ -708,7 +708,11 @@ export default function App() {
   }, [])
 
   return (
-    <div ref={appRef} className="relative h-dvh overflow-y-auto snap-y snap-mandatory scroll-smooth">
+    <div
+      ref={appRef}
+      data-scroll-container
+      className="relative h-dvh snap-y snap-mandatory overflow-y-auto scroll-smooth"
+    >
       {isLoading && <Preloader onDone={handlePreloaderDone} />}
       <InteractiveBackground />
       <ScrollChrome />
