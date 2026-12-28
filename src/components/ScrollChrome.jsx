@@ -12,13 +12,15 @@ export default function ScrollChrome() {
       ? gsap.quickSetter(barRef.current, 'scaleX')
       : null
 
+    const scroller = document.querySelector('[data-scroll-container]')
+    if (!scroller) return
+
     let rafId = 0
 
     const update = () => {
       rafId = 0
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight
+      const scrollTop = scroller.scrollTop
+      const docHeight = scroller.scrollHeight - scroller.clientHeight
       const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0
 
       if (setBarScale) {
@@ -35,12 +37,12 @@ export default function ScrollChrome() {
     }
 
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    scroller.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', onScroll)
+      scroller.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
   }, [])
@@ -82,7 +84,7 @@ export default function ScrollChrome() {
 
   const scrollToTop = () => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({
+    document.querySelector('[data-scroll-container]')?.scrollTo({
       top: 0,
       behavior: prefersReduced ? 'auto' : 'smooth',
     })

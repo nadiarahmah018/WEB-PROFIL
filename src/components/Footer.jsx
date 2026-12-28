@@ -24,7 +24,12 @@ export default function Footer() {
           duration: 0.6,
           ease: 'power2.out',
           clearProps: 'transform',
-          scrollTrigger: { trigger: el, start: 'top 95%', once: true },
+          scrollTrigger: {
+            trigger: el,
+            scroller: el.closest('[data-scroll-container]'),
+            start: 'top bottom',
+            once: true,
+          },
         },
       )
     }, footerRef)

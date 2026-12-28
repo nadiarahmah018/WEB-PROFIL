@@ -1,5 +1,5 @@
 export default function ProjectCard({ project }) {
-  const href = project.url || project.repo || project.demo
+  const href = project.link
   const isExternal = /^https?:\/\//.test(href)
 
   return (

@@ -44,7 +44,7 @@ export const projects = [
     title: 'KopiKita',
     category: 'Mobile',
     role: 'Mobile Developer',
-    summary: 'Aplikasi mobile pemesanan kopi dengan antarmuka checkout dan integrasi Git.',
+    summary: 'Aplikasi Flutter pesan kopi tanpa antre dengan pelacakan pesanan realtime.',
     stack: ['Flutter', 'Dart', 'Git', 'Firebase'],
     image: '/AppKopiKita.png',
     link: 'https://github.com/ORU25/KopiKita',
