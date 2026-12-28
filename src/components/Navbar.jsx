@@ -4,21 +4,42 @@ import { navLinks } from '../data/portfolioData.js'
 
 function ThemeToggle() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const isFirstRender = useRef(true)
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark)
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      document.documentElement.classList.toggle('dark', isDark)
+      return
+    }
     try {
       localStorage.setItem('theme', isDark ? 'dark' : 'light')
     } catch {
     }
   }, [isDark])
 
+  const handleToggle = () => {
+    const nextDark = !isDark
+    const applyTheme = () => {
+      document.documentElement.classList.toggle('dark', nextDark)
+      setIsDark(nextDark)
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (typeof document.startViewTransition !== 'function' || prefersReduced) {
+      applyTheme()
+      return
+    }
+
+    document.startViewTransition(applyTheme)
+  }
+
   const label = isDark ? 'Aktifkan Light Mode' : 'Aktifkan Dark Mode'
 
   return (
     <button
       type="button"
-      onClick={() => setIsDark((v) => !v)}
+      onClick={handleToggle}
       aria-label={label}
       title={label}
       className="btn btn-ghost h-10 w-10 shrink-0 p-0!"
@@ -36,6 +57,7 @@ function ThemeToggle() {
     </button>
   )
 }
+
 function useActiveSection() {
   const [active, setActive] = useState(navLinks[0].id)
 

@@ -9,7 +9,7 @@ export const profile = {
   status: 'Mahasiswa S1 Informatika · Asisten Lab OS',
   semester: 'Semester 5',
   city: 'Samarinda',
-  photo: '/foto_profile.png' || placeholder('NR', 800, 1000),
+  photo: '/foto-profile.JPG' || placeholder('NR', 800, 1000),
   github: 'https://github.com/nadiarahmah018',
   linkedin: 'https://linkedin.com/in/nadia-rahmah-510756457',
   instagram: 'ndiarhmh_',
@@ -17,13 +17,19 @@ export const profile = {
 }
 
 export const navLinks = [
-  { id: 'profil', label: 'Profil' },
+  { id: 'home', label: 'Home' },
+  { id: 'tentang', label: 'Tentang' },
   { id: 'kemampuan', label: 'Kemampuan' },
   { id: 'proyek', label: 'Proyek' },
   { id: 'pendidikan', label: 'Pendidikan' },
   { id: 'sertifikat', label: 'Sertifikat' },
   { id: 'kontak', label: 'Kontak' },
 ]
+
+export const about = {
+  text: 'Saya mahasiswa Semester 5, S1 Informatika, Fakultas Teknik, Universitas Mulawarman yang senang membangun antarmuka yang rapi dan mudah dipakai. Saya mengerjakan proyek web dan mobile, serta mencoba machine learning untuk klasifikasi citra. Pengalaman sebagai asisten laboratorium Sistem Operasi melatih saya menjelaskan hal teknis dengan sederhana. Saya ingin terus berkembang di bidang front-end dan UI.',
+  facts: ['Samarinda, Kalimantan Timur, Indonesia'],
+}
 
 export const highlights = [
   { title: 'Slicing UI responsif', text: 'Menerjemahkan desain menjadi tampilan yang rapi di ponsel maupun desktop.' },
@@ -32,8 +38,8 @@ export const highlights = [
 ]
 
 export const skillGroups = [
-  { title: 'Web & UI', items: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'React', 'Figma'],},
-  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'PHP', 'MySQL', 'Firebase'], },
+  { title: 'Web & UI', items: ['HTML', 'CSS', 'PHP', 'JavaScript', 'Tailwind CSS', 'React', 'Figma'],},
+  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'MySQL', 'Firebase'], },
   { title: 'Data & Sistem', items: ['Python', 'Google Colab', 'Git/GitHub', 'Linux'], },
 ]
 
@@ -92,25 +98,35 @@ export const experience = {
 }
 
 export const certificates = [
-  {
-    category: 'Pelatihan',
-    title: 'Memulai Pemrograman dengan Python',
-    year: '2024',
-    issuer: 'Dicoding Indonesia',
-    summary: 'Mempelajari dasar pemrograman Python, meliputi tipe data, percabangan, perulangan, array, matriks, fungsi, OOP, unit testing, dan penggunaan library Python.',
-  },
-  {
-    category: 'Pelatihan',
-    title: 'Enterprise Data Science in Practice',
-    year: '2026',
-    issuer: 'IBM SkillsBuild',
-    summary: 'Mempelajari penerapan data science dalam lingkungan perusahaan untuk mendukung analisis data dan pengambilan keputusan bisnis.',
-  },
-  {
+    {
+    id: 'aslab-so',
     category: 'Pengalaman',
     title: 'Asisten Laboratorium Sistem Operasi',
     year: 'Juli 2025 – Desember 2026',
     issuer: 'Laboratorium Informatika, Universitas Mulawarman',
-    summary: 'Menyusun modul praktikum dan soal ujian (Deadlock & Storage Management), membimbing sesi lab mingguan, menangani kendala teknis mahasiswa, serta menilai posttest dan ujian akhir praktikum.',
+    summary:
+      'Menyusun modul praktikum dan soal ujian (Deadlock & Storage Management), membimbing sesi lab mingguan, menangani kendala teknis mahasiswa, serta menilai posttest dan ujian akhir praktikum.',
+    image: '/certs/aslab-so.pdf',
+  },
+  {
+    id: 'ibm-data-science',
+    category: 'Pelatihan',
+    title: 'Enterprise Data Science in Practice',
+    year: '2026',
+    issuer: 'IBM SkillsBuild',
+    summary:
+      'Mempelajari penerapan data science dalam lingkungan perusahaan untuk mendukung analisis data dan pengambilan keputusan bisnis.',
+    image: '/certs/ibm-data-science.pdf',
+  },
+    {
+    id: 'dicoding-python',
+    category: 'Pelatihan',
+    title: 'Memulai Pemrograman dengan Python',
+    year: '2024',
+    issuer: 'Dicoding Indonesia',
+    summary:
+      'Mempelajari dasar pemrograman Python, meliputi tipe data, percabangan, perulangan, array, matriks, fungsi, OOP, unit testing, dan penggunaan library Python.',
+    image: '/certs/python-dicoding.pdf',
+    
   },
 ]

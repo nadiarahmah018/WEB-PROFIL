@@ -1,6 +1,7 @@
 import InteractiveBackground from './components/InteractiveBackground.jsx'
 import Preloader from './components/Preloader.jsx'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
@@ -36,6 +37,7 @@ import {
   projectFilters,
   projects,
   skillGroups,
+  about,
 } from './data/portfolioData.js'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -137,28 +139,38 @@ const SECTION_STAGE =
   'flex min-h-dvh w-full snap-start snap-always flex-col justify-center py-24'
 
 function Hero() {
+  const heroPoster = {
+    title: profile.name,
+    category: 'HOME',
+    year: 'S1 IF',
+    summary: 'OPENING · Mahasiswa Informatika Universitas Mulawarman',
+    stack: ['Web', 'Mobile', 'ML'],
+    image: profile.photo,
+    imagePosition: 'object-right',
+    link: '#tentang',
+  }
+
   return (
     <section
-      id="profil"
+      id="home"
       className={`relative overflow-hidden ${SECTION_STAGE} pt-28`}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center gap-10 px-4 sm:px-6 md:flex-row md:justify-between">
-        <div className="max-w-xl">
-          <p data-hero className="text-lg text-muted">Halo, saya</p>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <div className="text-left lg:col-span-8">
+          <p data-hero className="text-3xl text-muted">Hai,</p>
           <h1 data-hero className="mt-2 text-5xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
-            {profile.name}
+            Selamat Datang di Portofolio saya
           </h1>
 
           <p
             data-hero
             className="role-glow mt-4 text-xl font-semibold text-accent-text"
           >
-            Mahasiswa Informatika
+            Nadia Rahmah · Mahasiswa S1 Informatika 
           </p>
 
-          <p data-hero className="mt-6 text-lg leading-relaxed text-muted">
-            Mahasiswa semester 5 S1 Informatika Universitas Mulawarman dengan minat pada
-            pengembangan website, aplikasi mobile, dan machine learning.
+          <p data-hero className=" text-justify mt-6 text-lg leading-relaxed text-muted">
+            Saya senang mencari pengalaman belajar hal baru, menikmati setiap proses dalam perjalanan akademik, dan selalu penasaran untuk mencoba teknologi yang terus berkembang
           </p>
           <div data-hero className="mt-8 flex flex-wrap gap-3">
             <a href="#proyek" className="btn btn-primary">Lihat Proyek</a>
@@ -166,39 +178,121 @@ function Hero() {
           </div>
         </div>
 
-        <div
-          data-hero
-          className="relative flex h-64 w-64 shrink-0 items-center justify-center sm:h-72 sm:w-72 lg:h-80 lg:w-80"
-        >
-          <div
-            aria-hidden="true"
-            className="orbit-frame-spin absolute inset-0 rounded-full p-1.25"
-            style={{
-              background:
-                'conic-gradient(from 0deg, #7a141a, #eaa2a7, #6b1d26, #7a141a)',
-            }}
-          >
-            <div className="h-full w-full rounded-full bg-bg" />
-
-            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-on-accent shadow">
-              <span className="orbit-counter-spin inline-block">IF</span>
-            </span>
-            <span className="absolute bottom-6 -left-1.5 h-4 w-4 rounded-full border-2 border-bg bg-soft-rose shadow" />
-            <span className="absolute top-1/3 -right-1.5 h-3.5 w-3.5 rounded-full border-2 border-bg bg-deep-maroon shadow" />
-          </div>
-
-          <div className="relative z-10 h-[calc(100%-22px)] w-[calc(100%-22px)] overflow-hidden rounded-full bg-surface-2 shadow-xl">
-            <img
-              src={profile.photo}
-              alt={`Foto ${profile.name}`}
-              className="h-full w-full object-cover object-top"
-            />
+        <div data-hero className="order-first flex justify-center lg:order-last lg:col-span-4 lg:justify-end">
+          <div className="w-full max-w-60 sm:max-w-70">
+            <ProjectCard project={heroPoster} />
           </div>
         </div>
       </div>
     </section>
   )
 }
+
+function About() {
+  const aboutPoster = {
+    title: profile.name,
+    category: 'PROFIL',
+    year: 'S1 IF',
+    summary: 'Mahasiswa Informatika Universitas Mulawarman',
+    stack: ['UI/UX', 'Web', 'Mobile'],
+    image: '/FotoTentang.jpeg',
+    link: '#kontak',
+  }
+
+  const instagramUrl = profile.instagram
+    ? profile.instagram.startsWith('http')
+      ? profile.instagram
+      : `https://instagram.com/${profile.instagram.replace(/^@/, '')}`
+    : ''
+
+  const linkedinUrl = profile.linkedin
+    ? profile.linkedin.startsWith('http')
+      ? profile.linkedin
+      : `https://${profile.linkedin}`
+    : ''
+
+  const githubRaw = profile.github || 'https://github.com/nadiarahmah018'
+  const githubUrl = githubRaw.startsWith('http')
+    ? githubRaw
+    : `https://${githubRaw}`
+
+  const socialLinks = [
+    instagramUrl && {
+      key: 'instagram',
+      label: 'Instagram',
+      href: instagramUrl,
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+          <circle cx="12" cy="12" r="3.6" />
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      ),
+    },
+    linkedinUrl && {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      href: linkedinUrl,
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+          <path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-2.82-1.5-4.13-3.51-4.13-1.62 0-2.34.89-2.75 1.51V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.87 1.02 1.87 2.51V19.5h3.38v-6.48Z" />
+        </svg>
+      ),
+    },
+    githubUrl && {
+      key: 'github',
+      label: 'GitHub',
+      href: githubUrl,
+      icon: (
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+        </svg>
+      ),
+    },
+  ].filter(Boolean)
+
+  return (
+    <section id="tentang" data-section className={SECTION_STAGE}>
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <div data-anim className="text-justify lg:col-span-8 [&>div]:mb-4">
+          <SectionHeading eyebrow="PROLOG" title="TENTANG SAYA" />
+          <p className="text-lg leading-relaxed text-muted">{about.text}</p>
+
+          <ul className="mt-6 flex flex-wrap justify-start gap-2">
+            {about.facts.map((fact) => (
+              <li key={fact} className="pill">{fact}</li>
+            ))}
+          </ul>
+
+          {socialLinks.length > 0 && (
+            <div className="mt-3 flex items-center gap-2.5">
+              {socialLinks.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-accent/25 bg-[#f3e6e4]/90 text-[#4a0e14] transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent-text dark:border-[#eaa2a7]/25 dark:bg-[#2a0f14] dark:text-[#f6e7c8] dark:hover:border-[#eaa2a7]/55 dark:hover:text-[#eaa2a7]"
+                >
+                  {item.icon}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div data-anim className="order-first flex justify-center lg:order-last lg:col-span-4 lg:justify-end">
+          <div className="w-full max-w-60 sm:max-w-70">
+            <ProjectCard project={aboutPoster} />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 
 function SkillLogo({ name }) {
   const icon = SKILL_BRANDS[name]?.icon
@@ -305,6 +399,8 @@ function Projects({ filter, onFilterChange }) {
   const viewportRef = useRef(null)
   const [offset, setOffset] = useState(0)
   const [visibleCount, setVisibleCount] = useState(3)
+  const [isPaused, setIsPaused] = useState(false)
+  const isResettingRef = useRef(false)
 
   useEffect(() => {
     const syncCount = () => {
@@ -317,7 +413,8 @@ function Projects({ filter, onFilterChange }) {
     return () => window.removeEventListener('resize', syncCount)
   }, [])
 
-  const maxOffset = Math.max(0, visible.length - visibleCount)
+  const canLoop = visible.length > visibleCount
+  const loopItems = canLoop ? [...visible, ...visible] : visible
 
   const getStep = useCallback(() => {
     const firstCard = trackRef.current?.firstElementChild
@@ -329,37 +426,80 @@ function Projects({ filter, onFilterChange }) {
   const scrollToOffset = useCallback(
     (nextIndex, behavior = 'smooth') => {
       const viewport = viewportRef.current
-      if (!viewport) return
-      const clamped = Math.max(0, Math.min(nextIndex, maxOffset))
-      setOffset(clamped)
-      viewport.scrollTo({
-        left: clamped * getStep(),
-        behavior,
-      })
+      const step = getStep()
+      if (!viewport || !step) return
+
+      if (!canLoop) {
+        const clamped = Math.max(0, Math.min(nextIndex, Math.max(0, visible.length - visibleCount)))
+        setOffset(clamped)
+        viewport.scrollTo({ left: clamped * step, behavior })
+        return
+      }
+
+      const cycleWidth = visible.length * step
+      let target = nextIndex
+
+      if (target >= visible.length) {
+        isResettingRef.current = true
+        viewport.scrollTo({ left: viewport.scrollLeft - cycleWidth, behavior: 'auto' })
+        target = nextIndex - visible.length
+        requestAnimationFrame(() => {
+          isResettingRef.current = false
+          viewport.scrollTo({ left: target * step, behavior })
+        })
+      } else if (target < 0) {
+        isResettingRef.current = true
+        viewport.scrollTo({ left: viewport.scrollLeft + cycleWidth, behavior: 'auto' })
+        target = nextIndex + visible.length
+        requestAnimationFrame(() => {
+          isResettingRef.current = false
+          viewport.scrollTo({ left: target * step, behavior })
+        })
+      } else {
+        viewport.scrollTo({ left: target * step, behavior })
+      }
+
+      const normalized = ((target % visible.length) + visible.length) % visible.length
+      setOffset(normalized)
     },
-    [maxOffset, getStep],
+    [canLoop, getStep, visible.length, visibleCount],
   )
 
   useEffect(() => {
     const viewport = viewportRef.current
     if (!viewport) return
+    isResettingRef.current = true
     viewport.scrollTo({ left: 0, behavior: 'auto' })
     setOffset(0)
+    const id = requestAnimationFrame(() => {
+      isResettingRef.current = false
+    })
+    return () => cancelAnimationFrame(id)
   }, [filter, visibleCount])
 
   useEffect(() => {
     const viewport = viewportRef.current
-    if (!viewport) return
+    if (!viewport || !canLoop) return
 
     let rafId = 0
     const onScroll = () => {
-      if (rafId) return
+      if (isResettingRef.current || rafId) return
       rafId = window.requestAnimationFrame(() => {
         rafId = 0
         const step = getStep()
         if (!step) return
-        const nextIdx = Math.max(0, Math.min(maxOffset, Math.round(viewport.scrollLeft / step)))
-        setOffset(nextIdx)
+        const cycleWidth = visible.length * step
+
+        if (viewport.scrollLeft >= cycleWidth) {
+          isResettingRef.current = true
+          viewport.scrollTo({ left: viewport.scrollLeft - cycleWidth, behavior: 'auto' })
+          requestAnimationFrame(() => {
+            isResettingRef.current = false
+          })
+        }
+
+        const idx = Math.round(viewport.scrollLeft / step) % visible.length
+        setOffset((idx + visible.length) % visible.length)
       })
     }
 
@@ -368,33 +508,50 @@ function Projects({ filter, onFilterChange }) {
       if (rafId) window.cancelAnimationFrame(rafId)
       viewport.removeEventListener('scroll', onScroll)
     }
-  }, [getStep, maxOffset])
+  }, [canLoop, getStep, visible.length])
+
+  useEffect(() => {
+    if (!canLoop || isPaused) return
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const timer = window.setInterval(() => {
+      scrollToOffset(offset + 1, 'smooth')
+    }, 1300)
+
+    return () => window.clearInterval(timer)
+  }, [canLoop, isPaused, offset, scrollToOffset])
 
   return (
-    <section id="proyek" data-section className={SECTION_STAGE}>
+    <section
+      id="proyek"
+      data-section
+      className={SECTION_STAGE}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div data-anim className="flex flex-wrap items-end justify-between gap-4">
         <SectionHeading eyebrow="SCENE 02 · 00:15" title="PROYEK" />
 
-        {visible.length > visibleCount && (
+        {canLoop && (
           <div className="mb-6 flex items-center gap-2">
             <button
               type="button"
               onClick={() => scrollToOffset(offset - 1)}
-              disabled={offset === 0}
               aria-label="Poster proyek sebelumnya"
-              className="btn btn-ghost h-10 w-10 p-0! disabled:opacity-35"
+              className="btn btn-ghost h-10 w-10 p-0!"
             >
               ←
             </button>
-            <span className="px-2 text-xs font-semibold tracking-widest text-muted">
-              {offset + 1}–{Math.min(visible.length, offset + visibleCount)} / {visible.length}
+            <span
+              aria-label="Loop tak berhingga"
+              className="px-2 text-base font-semibold tracking-widest text-muted">
             </span>
             <button
               type="button"
               onClick={() => scrollToOffset(offset + 1)}
-              disabled={offset >= maxOffset}
               aria-label="Poster proyek berikutnya"
-              className="btn btn-ghost h-10 w-10 p-0! disabled:opacity-35"
+              className="btn btn-ghost h-10 w-10 p-0!"
             >
               →
             </button>
@@ -419,12 +576,12 @@ function Projects({ filter, onFilterChange }) {
       <div
         ref={viewportRef}
         style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
-        className="snap-x snap-mandatory overflow-x-auto pb-2 [scrollbar-none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        className="snap-x snap-proximity overflow-x-auto pb-2 [scrollbar-none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         <div ref={trackRef} className="flex gap-5">
-          {visible.map((project) => (
+          {loopItems.map((project, idx) => (
             <div
-              key={project.title}
+              key={`${project.title}-${idx}`}
               className="w-full shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
             >
               <ProjectCard project={project} />
@@ -542,34 +699,189 @@ function Education() {
   )
 }
 
-function Certificates() {
+function Certificates({ onModalChange }) {
   const items = certificates.filter((item) => item.title?.trim())
+  const [selectedCert, setSelectedCert] = useState(null)
+
+  useEffect(() => {
+    onModalChange?.(Boolean(selectedCert))
+  }, [selectedCert, onModalChange])
+
+  useEffect(() => {
+    if (!selectedCert) return
+
+    const scroller =
+      document.querySelector('[data-scroll-container]') || document.scrollingElement
+    const savedTop = scroller ? scroller.scrollTop : window.scrollY
+
+    const prev = {
+      overflow: scroller?.style.overflow ?? '',
+      scrollSnapType: scroller?.style.scrollSnapType ?? '',
+      scrollBehavior: scroller?.style.scrollBehavior ?? '',
+      bodyOverflow: document.body.style.overflow ?? '',
+    }
+
+    if (scroller) {
+      scroller.style.overflow = 'hidden'
+      scroller.style.scrollSnapType = 'none'
+      scroller.style.scrollBehavior = 'auto'
+      scroller.scrollTop = savedTop
+    }
+    document.body.style.overflow = 'hidden'
+
+    const blockOutsideScroll = (e) => {
+      if (e.target instanceof Element && e.target.closest('[data-modal-scroll]')) {
+        return
+      }
+      e.preventDefault()
+      if (scroller) scroller.scrollTop = savedTop
+    }
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedCert(null)
+    }
+
+    window.addEventListener('wheel', blockOutsideScroll, { passive: false, capture: true })
+    window.addEventListener('touchmove', blockOutsideScroll, { passive: false, capture: true })
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      window.removeEventListener('wheel', blockOutsideScroll, { capture: true })
+      window.removeEventListener('touchmove', blockOutsideScroll, { capture: true })
+      window.removeEventListener('keydown', onKeyDown)
+
+      if (scroller) {
+        scroller.style.overflow = prev.overflow
+        scroller.style.scrollSnapType = prev.scrollSnapType
+        scroller.style.scrollBehavior = prev.scrollBehavior
+        scroller.scrollTop = savedTop
+      }
+      document.body.style.overflow = prev.bodyOverflow
+    }
+  }, [selectedCert])
+
   if (!items.length) return null
+
+  const fileUrl = selectedCert?.file || selectedCert?.pdf || selectedCert?.image || ''
+  const isPdf = fileUrl.toLowerCase().endsWith('.pdf')
 
   return (
     <section id="sertifikat" data-section className={SECTION_STAGE}>
       <div data-anim>
         <SectionHeading eyebrow="SCENE 04 · 00:55" title="SERTIFIKAT" />
       </div>
+
       <div className="divide-y divide-line border-y border-line">
         {items.map((cert) => (
-          <div
-            key={cert.id}
-            data-anim
-            className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          <button
+            key={cert.id || cert.title}
+            type="button"
+            onClick={() => setSelectedCert(cert)}
+            className="group flex w-full cursor-pointer flex-col gap-1.5 py-4 text-left transition-colors hover:bg-surface-2/45 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-3"
           >
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-medium text-ink sm:text-base">
-                {cert.title}
-              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="truncate text-sm font-medium text-ink transition-colors group-hover:text-accent-text dark:group-hover:text-soft-rose sm:text-base">
+                  {cert.title}
+                </h3>
+                {cert.category && (
+                  <span className="rounded-full border border-line bg-surface-2 px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-muted">
+                    {cert.category}
+                  </span>
+                )}
+              </div>
               <p className="text-xs text-muted">{cert.issuer}</p>
             </div>
-            <span className="shrink-0 text-xs text-muted sm:text-sm">
-              {cert.year}
-            </span>
-          </div>
+
+            <div className="flex shrink-0 items-center gap-3 text-xs text-muted sm:text-sm">
+              <span>{cert.year}</span>
+              <span className="rounded-full border border-line bg-surface-2 px-2.5 py-0.5 text-[11px] font-semibold text-ink transition-colors group-hover:border-accent-text/50 group-hover:text-accent-text dark:group-hover:text-soft-rose">
+                Lihat
+              </span>
+            </div>
+          </button>
         ))}
       </div>
+
+      {selectedCert &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedCert.title}
+            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-999 flex items-center justify-center overscroll-none bg-[#120507]/85 p-4 backdrop-blur-xs"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#eaa2a7]/25 bg-[#1b090d] text-[#f5f0eb] shadow-[0_28px_70px_rgba(0,0,0,0.75)]"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#eaa2a7]/15 px-5 py-4">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold tracking-[0.22em] uppercase text-[#eaa2a7]">
+                    {selectedCert.category ? `${selectedCert.category} · ` : ''}
+                    {selectedCert.issuer} · {selectedCert.year}
+                  </p>
+                  <h3 className="mt-1 truncate text-lg font-bold">
+                    {selectedCert.title}
+                  </h3>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-2">
+                  {fileUrl && (
+                    <a
+                      href={encodeURI(fileUrl)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-ghost h-9 border-[#eaa2a7]/25 px-3 text-xs text-[#f5f0eb] hover:bg-[#3a161c]"
+                    >
+                      Buka Tab Baru
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(null)}
+                    aria-label="Tutup pratinjau sertifikat"
+                    className="btn btn-ghost h-9 w-9 border-[#eaa2a7]/25 p-0! text-[#f5f0eb] hover:bg-[#3a161c]"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <div data-modal-scroll className="overflow-y-auto overscroll-contain p-4 sm:p-6">
+                {selectedCert.summary && (
+                  <p className="mb-4 text-justify text-sm leading-relaxed text-[#f5f0eb]/80">
+                    {selectedCert.summary}
+                  </p>
+                )}
+
+                <div className="flex min-h-80 items-center justify-center rounded-xl bg-[#120507] p-3">
+                  {fileUrl ? (
+                    isPdf ? (
+                      <iframe
+                        src={`${encodeURI(fileUrl)}#view=FitH`}
+                        title={`Sertifikat ${selectedCert.title}`}
+                        className="h-[58dvh] w-full rounded-lg border-0 bg-white"
+                      />
+                    ) : (
+                      <img
+                        src={encodeURI(fileUrl)}
+                        alt={`Sertifikat ${selectedCert.title}`}
+                        className="max-h-[58dvh] w-auto rounded-lg object-contain shadow-lg"
+                      />
+                    )
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-[#eaa2a7]/30 px-6 py-10 text-center text-sm text-[#f5f0eb]/75">
+                      File sertifikat belum ditambahkan di <code className="text-[#eaa2a7]">portfolioData.js</code>.
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </section>
   )
 }
@@ -653,7 +965,7 @@ function Contact() {
       </div>
 
       <div className="grid items-center gap-8 lg:grid-cols-12">
-        <div data-anim className="space-y-3 lg:col-span-5">
+        <div data-anim className="space-y-3 text-justify lg:col-span-5">
           <h3 className="text-3xl font-extrabold tracking-tight">Mari Berkolaborasi</h3>
           <p className="max-w-md text-sm leading-relaxed text-muted">
             Terbuka untuk diskusi proyek web, mobile, UI/UX, atau eksperimen ML.
@@ -706,6 +1018,7 @@ export default function App() {
   const appRef = useRef(null)
   const [filter, setFilter] = useState('Semua')
   const [isLoading, setIsLoading] = useState(true)
+  const [isCertModalOpen, setIsCertModalOpen] = useState(false)
 
   usePortfolioMotion(appRef, filter)
 
@@ -726,15 +1039,17 @@ export default function App() {
       <InteractiveCursor />
       <Navbar />
       <main
+        inert={isCertModalOpen}
         className={`relative z-10 mx-auto max-w-6xl px-4 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 ${
           isLoading ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
         <Hero />
+        <About />
         <Skills />
         <Projects filter={filter} onFilterChange={setFilter} />
         <Education />
-        <Certificates />
+        <Certificates onModalChange={setIsCertModalOpen} />
         <Contact />
       </main>
       <div className="relative z-10 snap-start">
