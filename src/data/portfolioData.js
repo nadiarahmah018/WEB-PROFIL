@@ -17,7 +17,7 @@ export const profile = {
 }
 
 export const navLinks = [
-  { id: 'home', label: 'Home' },
+  { id: 'home', label: 'Beranda' },
   { id: 'tentang', label: 'Tentang' },
   { id: 'kemampuan', label: 'Kemampuan' },
   { id: 'proyek', label: 'Proyek' },
@@ -149,13 +149,13 @@ export const education = {
   degree: 'S1 Informatika',
   school: 'Fakultas Teknik, Universitas Mulawarman',
   city: 'Samarinda',
-  period: 'Juli 2024 – Juni 2028 (rencana)',
+  period: 'Agustus 2024 – Juni 2028 (rencana)',
 }
 
 export const experience = {
   role: 'Jurusan IPA',
   place: 'MAN PASER',
-  period: 'Juli 2021 – Juli 2024',
+  period: 'Juli 2021 – Mei 2024',
 }
 
 export const certificates = [
@@ -163,10 +163,10 @@ export const certificates = [
     id: 'aslab-so',
     category: 'Pengalaman',
     title: 'Asisten Laboratorium Sistem Operasi',
-    year: 'Juli 2025 – Desember 2026',
+    year: 'Agustus 2026 – Desember 2026',
     issuer: 'Laboratorium Informatika, Universitas Mulawarman',
     summary:
-      'Menyusun modul praktikum dan soal ujian (Deadlock & Storage Management), membimbing sesi lab mingguan, menangani kendala teknis mahasiswa, serta menilai posttest dan ujian akhir praktikum.',
+      'Menyusun modul praktikum , membimbing sesi lab mingguan, menangani kendala teknis praktikan, serta menilai posttest dan ujian akhir praktikum.',
     image: '/certs/aslab-so.pdf',
   },
   {
