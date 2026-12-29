@@ -163,13 +163,9 @@ function Hero() {
 
           <p
             data-hero
-            className="role-glow mt-4 text-xl font-semibold text-accent-text"
+            className="role-glow mt-5 text-3xl font-semibold text-accent-text"
           >
-            Nadia Rahmah · Mahasiswa S1 Informatika
-          </p>
-
-          <p data-hero className="mt-6 text-justify text-lg leading-relaxed text-muted">
-            Saya senang mencari pengalaman belajar yang baru, menikmati setiap proses dalam perjalanan akademik, dan selalu penasaran untuk mencoba teknologi yang terus berkembang
+            Nadia Rahmah <br /> Mahasiswa S1 Informatika
           </p>
           <div data-hero className="mt-8 flex flex-wrap gap-3">
             <a href="#proyek" className="btn btn-primary">Lihat Proyek</a>
