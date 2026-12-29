@@ -38,8 +38,8 @@ export const highlights = [
 ]
 
 export const skillGroups = [
-  { title: 'Web & UI', items: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'React', 'Figma'] },
-  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'MySQL', 'Firebase'] },
+  { title: 'Web & UI', items: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'React', 'Figma','MySQL'] },
+  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'Firebase'] },
   { title: 'Data & Sistem', items: ['Python', 'Google Colab', 'Git/GitHub', 'Linux'] },
 ]
 

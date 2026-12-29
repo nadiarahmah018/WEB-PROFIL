@@ -12,6 +12,7 @@ import {
   siTailwindcss,
   siReact,
   siFigma,
+  siFirebase,
   siFlutter,
   siDart,
   siPhp,
@@ -101,6 +102,12 @@ const SKILL_BRANDS = {
     color: `#${siMysql.hex}`,
     bgHover: `#${siMysql.hex}`,
     textHover: '#FFFFFF',
+  },
+    Firebase: {
+    icon: siFirebase,
+    color: `#${siFirebase.hex}`,
+    bgHover: `#${siFirebase.hex}`,
+    textHover: '#1A1408',
   },
   Python: {
     icon: siPython,
