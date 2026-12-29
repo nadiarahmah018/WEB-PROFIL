@@ -158,19 +158,17 @@ function Hero() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
         <div className="text-left lg:col-span-8">
           <p data-hero className="text-3xl text-muted">Hai,</p>
-          <h1 data-hero className="mt-2 text-5xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
+          <h1 data-hero className="mt-3 text-5xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
             Selamat Datang di Portofolio saya
           </h1>
 
           <p
             data-hero
-            className="role-glow mt-4 text-xl font-semibold text-accent-text"
+            className="role-glow mt-5 text-3xl font-semibold text-accent-text"
           >
-            Nadia Rahmah · Mahasiswa S1 Informatika 
-          </p>
-
-          <p data-hero className=" text-justify mt-6 text-lg leading-relaxed text-muted">
-            Saya senang mencari pengalaman belajar hal baru, menikmati setiap proses dalam perjalanan akademik, dan selalu penasaran untuk mencoba teknologi yang terus berkembang
+            Nadia Rahmah 
+            <br />
+            Mahasiswa S1 Informatika 
           </p>
           <div data-hero className="mt-8 flex flex-wrap gap-3">
             <a href="#proyek" className="btn btn-primary">Lihat Proyek</a>

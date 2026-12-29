@@ -27,8 +27,8 @@ export const navLinks = [
 ]
 
 export const about = {
-  text: 'Saya mahasiswa Semester 5, S1 Informatika, Fakultas Teknik, Universitas Mulawarman yang senang membangun antarmuka yang rapi dan mudah dipakai. Saya mengerjakan proyek web dan mobile, serta mencoba machine learning untuk klasifikasi citra. Pengalaman sebagai asisten laboratorium Sistem Operasi melatih saya menjelaskan hal teknis dengan sederhana. Saya ingin terus berkembang di bidang front-end dan UI.',
-  facts: ['Samarinda, Kalimantan Timur, Indonesia'],
+    text: 'Saya merupakan mahasiswa semester 5 S1 Informatika, Fakultas Teknik, Universitas Mulawarman, dengan minat pada pengembangan antarmuka dan teknologi digital. Memiliki ketertarikan dalam membangun website dan aplikasi mobile yang responsif serta interaktif menggunakan React, Flutter, Tailwind CSS, dan Figma. Pengalaman sebagai Asisten Laboratorium Sistem Operasi melatih saya dalam komunikasi teknis, pemecahan masalah, serta menyampaikan konsep yang kompleks dengan cara yang sederhana. Saya ingin berkontribusi sebagai Front-End Developer atau UI/UX Designer dalam menciptakan produk digital yang fungsional, menarik, dan berorientasi pada pengalaman pengguna.',
+    facts: ['Samarinda, Kalimantan Timur, Indonesia'],
 }
 
 export const highlights = [
