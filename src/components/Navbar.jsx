@@ -175,11 +175,23 @@ export default function Navbar() {
       className="pointer-events-none fixed top-4 left-0 right-0 z-50 flex flex-col items-center px-4"
     >
       <nav
-        className="pointer-events-auto glass-pill flex w-full max-w-4xl items-center justify-between gap-3 rounded-full border border-line bg-surface-2/85 px-4 py-2 shadow-lg dark:bg-surface/85 lg:w-fit lg:justify-center lg:gap-2 lg:p-1.5"
+        className="pointer-events-auto glass-pill flex w-full max-w-5xl items-center justify-between gap-4 rounded-full border border-line bg-surface-2/85 px-5 py-2.5 shadow-lg dark:bg-surface/85 lg:gap-8 lg:px-6 lg:py-2"
         aria-label="Navigasi utama"
       >
-        <ul className="hidden items-center gap-0.5 lg:flex">{links}</ul>
-        <div className="flex w-full items-center justify-between lg:w-auto lg:justify-center lg:gap-2">
+        <a
+          href="#home"
+          onClick={() => setOpen(false)}
+          aria-label="Kembali ke Home"
+          className="inline-flex h-10 shrink-0 items-center justify-center px-1 font-heading text-xl font-extrabold tracking-wider text-[#7a141a] transition hover:opacity-80 dark:text-[#eaa2a7]"
+        >
+          NR
+        </a>
+
+        <ul className="hidden flex-1 items-center justify-center gap-2 lg:flex xl:gap-3">
+          {links}
+        </ul>
+
+        <div className="flex items-center gap-3 lg:ml-6 lg:gap-4">
           <ThemeToggle />
           <button
             type="button"
@@ -197,6 +209,8 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+
+
 
       <ul
         ref={mobileMenuRef}

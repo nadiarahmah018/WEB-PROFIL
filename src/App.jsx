@@ -247,14 +247,14 @@ function About() {
           <SectionHeading eyebrow="PROLOG" title="TENTANG SAYA" />
           <p className="text-lg leading-relaxed text-muted">{about.text}</p>
 
-          <ul className="mt-6 flex flex-wrap justify-start gap-2">
+          <ul className="mt-10 flex flex-wrap justify-start gap-2">
             {about.facts.map((fact) => (
               <li key={fact} className="pill">{fact}</li>
             ))}
           </ul>
 
           {socialLinks.length > 0 && (
-            <div className="mt-3 flex items-center gap-2.5">
+            <div className="mt-4 flex items-center gap-2.5">
               {socialLinks.map((item) => (
                 <a
                   key={item.key}
@@ -303,7 +303,6 @@ function SkillLogo({ name }) {
     </svg>
   )
 }
-
 const TICKET_MASK = {
   maskImage:
     'radial-gradient(circle at 0 calc(100% - 72px), transparent 10px, #000 10.5px), radial-gradient(circle at 100% calc(100% - 72px), transparent 10px, #000 10.5px)',
@@ -323,7 +322,7 @@ function Skills() {
       </div>
 
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
-        {skillGroups.map((group) => (
+        {skillGroups.map((group, index) => (
           <div key={group.title} data-anim>
             <article className="h-full drop-shadow-[0_0_1px_rgb(122_20_26/0.6)] transition-transform duration-300 hover:-translate-y-1.5 dark:drop-shadow-none">
               <div
@@ -369,7 +368,10 @@ function Skills() {
 
                 <div aria-hidden="true" className="relative flex h-18 items-center justify-between gap-4 px-6">
                   <span className="absolute inset-x-5 top-0 border-t-2 border-dashed border-[#7a141a]/35 dark:border-[#eaa2a7]/30" />
-                  <span className="font-heading text-sm font-bold">Admit one</span>
+                  <span className="flex items-baseline gap-2 font-heading text-sm font-bold">
+                    <span>Admit one</span>
+                    <span className="font-mono text-xs opacity-75">{index + 1}</span>
+                  </span>
                   <span className="h-8 w-28 opacity-80" style={{ background: BARCODE }} />
                 </div>
               </div>
@@ -612,7 +614,6 @@ function ProjectDetailModal({ project, onClose }) {
     { label: 'Nama proyek', value: project.title },
     { label: 'Bulan & tahun pengerjaan', value: project.period || project.year || '-' },
     { label: 'Jenis proyek', value: project.projectType || 'Personal' },
-    { label: 'Peran saya dalam proyek', value: project.role || '-' },
     { label: 'Status proyek', value: project.status || 'Completed' },
   ]
 
