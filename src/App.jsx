@@ -16,7 +16,6 @@ import {
   siDart,
   siPhp,
   siMysql,
-  siFirebase,
   siPython,
   siGooglecolab,
   siGithub,
@@ -103,12 +102,6 @@ const SKILL_BRANDS = {
     bgHover: `#${siMysql.hex}`,
     textHover: '#FFFFFF',
   },
-  Firebase: {
-    icon: siFirebase,
-    color: `#${siFirebase.hex}`,
-    bgHover: `#${siFirebase.hex}`,
-    textHover: '#2A1800',
-  },
   Python: {
     icon: siPython,
     color: `#${siPython.hex}`,
@@ -156,29 +149,31 @@ function Hero() {
       className={`relative overflow-hidden ${SECTION_STAGE} pt-28`}
     >
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <div data-hero className="flex justify-center lg:col-span-4 lg:justify-start">
+          <div className="w-full max-w-60 sm:max-w-70">
+            <ProjectCard project={heroPoster} />
+          </div>
+        </div>
+
         <div className="text-left lg:col-span-8">
           <p data-hero className="text-3xl text-muted">Hai,</p>
-          <h1 data-hero className="mt-3 text-5xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
+          <h1 data-hero className="mt-2 text-5xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
             Selamat Datang di Portofolio saya
           </h1>
 
           <p
             data-hero
-            className="role-glow mt-5 text-3xl font-semibold text-accent-text"
+            className="role-glow mt-4 text-xl font-semibold text-accent-text"
           >
-            Nadia Rahmah 
-            <br />
-            Mahasiswa S1 Informatika 
+            Nadia Rahmah · Mahasiswa S1 Informatika
+          </p>
+
+          <p data-hero className="mt-6 text-justify text-lg leading-relaxed text-muted">
+            Saya senang mencari pengalaman belajar yang baru, menikmati setiap proses dalam perjalanan akademik, dan selalu penasaran untuk mencoba teknologi yang terus berkembang
           </p>
           <div data-hero className="mt-8 flex flex-wrap gap-3">
             <a href="#proyek" className="btn btn-primary">Lihat Proyek</a>
             <a href="#kontak" className="btn btn-ghost">Hubungi Saya</a>
-          </div>
-        </div>
-
-        <div data-hero className="order-first flex justify-center lg:order-last lg:col-span-4 lg:justify-end">
-          <div className="w-full max-w-60 sm:max-w-70">
-            <ProjectCard project={heroPoster} />
           </div>
         </div>
       </div>
@@ -291,7 +286,6 @@ function About() {
   )
 }
 
-
 function SkillLogo({ name }) {
   const icon = SKILL_BRANDS[name]?.icon
   if (!icon) {
@@ -391,7 +385,7 @@ function Skills() {
   )
 }
 
-function Projects({ filter, onFilterChange }) {
+function Projects({ filter, onFilterChange, onSelectProject }) {
   const visible = filter === 'Semua' ? projects : projects.filter((p) => p.category === filter)
   const trackRef = useRef(null)
   const viewportRef = useRef(null)
@@ -543,7 +537,9 @@ function Projects({ filter, onFilterChange }) {
             </button>
             <span
               aria-label="Loop tak berhingga"
-              className="px-2 text-base font-semibold tracking-widest text-muted">
+              className="px-2 text-base font-semibold tracking-widest text-muted"
+            >
+              ∞
             </span>
             <button
               type="button"
@@ -582,12 +578,161 @@ function Projects({ filter, onFilterChange }) {
               key={`${project.title}-${idx}`}
               className="w-full shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
             >
-              <ProjectCard project={project} />
+              <div className="flex h-full flex-col gap-3">
+                <ProjectCard project={project} />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPaused(true)
+                    onSelectProject?.(project)
+                  }}
+                  className="glass-pill inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-accent/25 bg-[#f3e6e4]/90 px-4 py-2 text-xs font-semibold tracking-wide text-[#4a0e14] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/55 hover:bg-accent hover:text-on-accent dark:border-[#eaa2a7]/25 dark:bg-[#2a0f14]/85 dark:text-[#f6e7c8] dark:hover:border-[#eaa2a7]/55 dark:hover:bg-[#3a161c] dark:hover:text-[#eaa2a7]"
+                >
+                  <span>Lihat detail</span>
+                </button>
+              </div>
             </div>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+function ProjectDetailModal({ project, onClose }) {
+  useEffect(() => {
+    if (!project) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [project, onClose])
+
+  if (!project) return null
+
+  const infoRows = [
+    { label: 'Nama proyek', value: project.title },
+    { label: 'Bulan & tahun pengerjaan', value: project.period || project.year || '-' },
+    { label: 'Jenis proyek', value: project.projectType || 'Personal' },
+    { label: 'Peran saya dalam proyek', value: project.role || '-' },
+    { label: 'Status proyek', value: project.status || 'Completed' },
+  ]
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Detail proyek ${project.title}`}
+      onClick={onClose}
+      className="fixed inset-0 z-999 flex items-center justify-center overscroll-none bg-[#120507]/85 p-4 backdrop-blur-xs"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex max-h-[90dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-[#eaa2a7]/25 bg-[#1b090d] text-[#f5f0eb] shadow-[0_28px_70px_rgba(0,0,0,0.75)]"
+      >
+        <div className="relative h-56 w-full shrink-0 overflow-hidden bg-[#120507] sm:h-64">
+        <img
+          src={project.detailImage || project.image}
+          alt={project.title}
+          className="h-full w-full object-cover"
+        />
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup detail proyek"
+            className="btn btn-ghost absolute top-3 right-3 h-9 w-9 border-[#eaa2a7]/30 bg-[#1b090d]/85 p-0! text-[#f5f0eb] hover:bg-[#3a161c]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div data-modal-scroll className="space-y-5 overflow-y-auto overscroll-contain p-5 sm:p-6">
+          <section>
+            <h3 className="text-xs font-bold tracking-[0.2em] uppercase text-[#eaa2a7]">
+              Informasi Proyek
+            </h3>
+            <dl className="mt-2.5 grid grid-cols-1 gap-2 rounded-xl border border-[#eaa2a7]/15 bg-[#240b10] p-4 text-sm sm:grid-cols-2">
+              {infoRows.map((row) => (
+                <div key={row.label} className="space-y-0.5">
+                  <dt className="text-[11px] text-[#f5f0eb]/65">{row.label}</dt>
+                  <dd className="font-semibold text-[#f5f0eb]">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section>
+            <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-[#eaa2a7]">
+              Deskripsi Proyek
+            </h4>
+            <p className="mt-1.5 text-justify text-sm leading-relaxed text-[#f5f0eb]/85">
+              {project.summary}
+            </p>
+          </section>
+
+          {project.features?.length > 0 && (
+            <section>
+              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-[#eaa2a7]">
+                Fitur Utama
+              </h4>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#f5f0eb]/85">
+                {project.features.map((feat) => (
+                  <li key={feat}>{feat}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {project.stack?.length > 0 && (
+            <section>
+              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-[#eaa2a7]">
+                Teknologi
+              </h4>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-[#eaa2a7]/25 bg-[#3a161c] px-3 py-1 text-xs font-semibold text-[#f6e7c8]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {project.contributions?.length > 0 && (
+            <section>
+              <h4 className="text-xs font-bold tracking-[0.2em] uppercase text-[#eaa2a7]">
+                Kontribusi
+              </h4>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#f5f0eb]/85">
+                {project.contributions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {project.link && (
+            <div className="pt-2">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary w-full justify-center"
+              >
+                Lihat Proyek
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -950,7 +1095,7 @@ function Contact() {
       external: true,
       icon: (
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
         </svg>
       ),
     },
@@ -1017,6 +1162,7 @@ export default function App() {
   const [filter, setFilter] = useState('Semua')
   const [isLoading, setIsLoading] = useState(true)
   const [isCertModalOpen, setIsCertModalOpen] = useState(false)
+  const [selectedProject, setSelectedProject] = useState(null)
 
   usePortfolioMotion(appRef, filter)
 
@@ -1037,7 +1183,7 @@ export default function App() {
       <InteractiveCursor />
       <Navbar />
       <main
-        inert={isCertModalOpen}
+        inert={isCertModalOpen || Boolean(selectedProject)}
         className={`relative z-10 mx-auto max-w-6xl px-4 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 ${
           isLoading ? 'translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
         }`}
@@ -1045,7 +1191,11 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
-        <Projects filter={filter} onFilterChange={setFilter} />
+        <Projects
+          filter={filter}
+          onFilterChange={setFilter}
+          onSelectProject={setSelectedProject}
+        />
         <Education />
         <Certificates onModalChange={setIsCertModalOpen} />
         <Contact />
@@ -1053,6 +1203,10 @@ export default function App() {
       <div className="relative z-10 snap-start">
         <Footer />
       </div>
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   )
 }

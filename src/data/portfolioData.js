@@ -27,8 +27,8 @@ export const navLinks = [
 ]
 
 export const about = {
-    text: 'Saya merupakan mahasiswa semester 5 S1 Informatika, Fakultas Teknik, Universitas Mulawarman, dengan minat pada pengembangan antarmuka dan teknologi digital. Memiliki ketertarikan dalam membangun website dan aplikasi mobile yang responsif serta interaktif menggunakan React, Flutter, Tailwind CSS, dan Figma. Pengalaman sebagai Asisten Laboratorium Sistem Operasi melatih saya dalam komunikasi teknis, pemecahan masalah, serta menyampaikan konsep yang kompleks dengan cara yang sederhana. Saya ingin berkontribusi sebagai Front-End Developer atau UI/UX Designer dalam menciptakan produk digital yang fungsional, menarik, dan berorientasi pada pengalaman pengguna.',
-    facts: ['Samarinda, Kalimantan Timur, Indonesia'],
+  text: 'Saya merupakan mahasiswa semester 5 S1 Informatika, Fakultas Teknik, Universitas Mulawarman, dengan minat pada pengembangan antarmuka dan teknologi digital. Memiliki ketertarikan dalam membangun website dan aplikasi mobile yang responsif serta interaktif menggunakan React, Flutter, Tailwind CSS, dan Figma. Pengalaman sebagai Asisten Laboratorium Sistem Operasi melatih saya dalam komunikasi teknis, pemecahan masalah, serta menyampaikan konsep yang kompleks dengan cara yang sederhana. Saya ingin berkontribusi sebagai Front-End Developer atau UI/UX Designer dalam menciptakan produk digital yang fungsional, menarik, dan berorientasi pada pengalaman pengguna.',
+  facts: ['Samarinda, Kalimantan Timur, Indonesia'],
 }
 
 export const highlights = [
@@ -38,9 +38,9 @@ export const highlights = [
 ]
 
 export const skillGroups = [
-  { title: 'Web & UI', items: ['HTML', 'CSS', 'PHP', 'JavaScript', 'Tailwind CSS', 'React', 'Figma'],},
-  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'MySQL', 'Firebase'], },
-  { title: 'Data & Sistem', items: ['Python', 'Google Colab', 'Git/GitHub', 'Linux'], },
+  { title: 'Web & UI', items: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'React', 'Figma'] },
+  { title: 'Mobile & Backend', items: ['Flutter', 'Dart', 'MySQL', 'Firebase'] },
+  { title: 'Data & Sistem', items: ['Python', 'Google Colab', 'Git/GitHub', 'Linux'] },
 ]
 
 export const projectFilters = ['Semua', 'Web', 'Mobile', 'ML/AI']
@@ -48,38 +48,95 @@ export const projectFilters = ['Semua', 'Web', 'Mobile', 'ML/AI']
 export const projects = [
   {
     title: 'KopiKita',
+    year: '2026',
+    period: 'September – Oktober 2026',
+    projectType: 'Tim',
+    status: 'Completed',
     category: 'Mobile',
     role: 'Mobile Developer',
-    summary: 'Aplikasi Flutter pesan kopi tanpa antre dengan pelacakan pesanan realtime.',
-    stack: ['Flutter', 'Dart', 'Git', 'Firebase'],
+    summary: 'Aplikasi pemesanan kopi berbasis Flutter dan Dart dengan arsitektur Clean Architecture dan pola desain MVVM.',
+    features: [
+      'Pemesanan kopi berbasis Flutter dan Dart',
+      'Struktur Clean Architecture dan pola desain MVVM',
+      'Integrasi autentikasi basis data berbasis Firebase',
+    ],
+    stack: ['Flutter', 'Dart', 'Firebase', 'Clean Architecture', 'MVVM'],
+    contributions: [
+      'Mengembangkan aplikasi pemesanan kopi berbasis Flutter dan Dart dengan menerapkan arsitektur Clean Architecture dan pola desain MVVM.',
+      'Berkolaborasi dengan tim dalam mengintegrasikan layanan autentikasi basis data berbasis Firebase.',
+    ],
     image: '/AppKopiKita.png',
+    detailImage: '/KP_preview.png',
     link: 'https://github.com/ORU25/KopiKita',
   },
   {
     title: 'UNMUL Peduli',
+    year: '2026',
+    period: 'September – Desember 2026',
+    projectType: 'Tim',
+    status: 'Completed',
     category: 'Web',
     role: 'System Analyst',
-    summary: 'Platform web dengan dokumentasi project charter, WBS, EVM, dan kebutuhan sistem.',
-    stack: ['Charter', 'WBS', 'EVM', 'Kebutuhan Sistem', 'react'],
+    summary: 'Platform layanan masyarakat kampus dengan IT Project Management Charter, rencana proyek, dan analisis kebutuhan sistem.',
+    features: [
+      'IT Project Management Charter dan rencana proyek',
+      'Analisis kebutuhan sistem layanan masyarakat kampus',
+      'Sinkronisasi spesifikasi teknis dengan tim UI/UX Designer',
+    ],
+    stack: ['IT Project Charter', 'Rencana Proyek', 'Analisis Kebutuhan Sistem', 'React'],
+    contributions: [
+      'Berkolaborasi lintas peran bersama tim UI/UX Designer untuk memastikan ketepatan spesifikasi teknis.',
+      'Menyusun IT Project Management Charter, rencana proyek, serta analisis kebutuhan sistem untuk platform layanan masyarakat kampus.',
+    ],
     image: '/WebUnmulPeduli.png' || placeholder('UNMUL Peduli'),
+    detailImage: '/UP_preview.png',
     link: 'https://unmul-peduli.vercel.app/',
   },
   {
     title: 'Kampoeng Jalak Bali',
+    year: '2025',
+    period: 'Oktober – Desember 2025',
+    projectType: 'Tim',
+    status: 'Completed',
     category: 'Web',
-    role: 'Web Developer',
-    summary: 'Website profil dan promosi Kampoeng Jalak Bali.',
+    role: 'Frontend Web Developer',
+    summary: 'Membangun website bersama tim untuk memperkenalkan Kampoeng Jalak Bali kepada pengunjung dan masyarakat umum.',
+    features: [
+      'Layout 5 halaman utama: Home, Tentang, Wisata & Edukasi, Galeri, dan Kontak',
+      'Autentikasi Akses, Panel Admin, Manajemen Data, Pengaturan Sistem.',
+      'Dokumentasi manual book penggunaan dan pemeliharaan website',
+    ],
     stack: ['HTML', 'CSS', 'JavaScript', 'PHP'],
+    contributions: [
+      'Membangun website bersama tim untuk memperkenalkan Kampoeng Jalak Bali kepada pengunjung dan masyarakat umum.',
+      'Mengembangkan antarmuka pengguna dan merancang layout 5 halaman utama (Home, Tentang, Wisata & Edukasi, Galeri, dan Kontak) menggunakan HTML, CSS, JavaScript, dan PHP dengan fokus pada tampilan responsif serta kemudahan navigasi.',
+      'Menyusun dokumentasi manual book sebagai panduan penggunaan dan pemeliharaan website bagi pengelola.',
+    ],
     image: '/WebKJB.png' || placeholder('Jalak Bali'),
+    detailImage: '/KJB_preview.png',
     link: 'https://www.kampoengjalakbali.com/',
   },
   {
     title: 'Klasifikasi Berry CNN',
+    year: '2026',
+    period: 'Oktober – November 2026',
+    projectType: 'Personal',
+    status: 'Completed',
     category: 'ML/AI',
     role: 'Eksperimen ML',
     summary: 'Eksperimen buah beri dengan CNN.',
+    features: [
+      'Preprocessing dan augmentasi dataset citra buah beri',
+      'Pelatihan serta evaluasi arsitektur CNN / MobileNetV2',
+      'Demo klasifikasi berbasis web Streamlit',
+    ],
     stack: ['Python', 'Google Colab', 'MobileNetV2 / CNN'],
+    contributions: [
+      'Mengembangkan dan mengevaluasi model CNN (berry_cnn) untuk klasifikasi 5 kelas citra beri di Google Colab',
+      'Fokus pada pengembangan model machine learning',
+    ],
     image: '/BerryML.png' || placeholder('CNN'),
+    detailImage: '/Berry_preview.png',
     link: 'https://berryvission.streamlit.app/',
   },
 ]
@@ -98,7 +155,7 @@ export const experience = {
 }
 
 export const certificates = [
-    {
+  {
     id: 'aslab-so',
     category: 'Pengalaman',
     title: 'Asisten Laboratorium Sistem Operasi',
@@ -118,7 +175,7 @@ export const certificates = [
       'Mempelajari penerapan data science dalam lingkungan perusahaan untuk mendukung analisis data dan pengambilan keputusan bisnis.',
     image: '/certs/ibm-data-science.pdf',
   },
-    {
+  {
     id: 'dicoding-python',
     category: 'Pelatihan',
     title: 'Memulai Pemrograman dengan Python',
@@ -127,6 +184,5 @@ export const certificates = [
     summary:
       'Mempelajari dasar pemrograman Python, meliputi tipe data, percabangan, perulangan, array, matriks, fungsi, OOP, unit testing, dan penggunaan library Python.',
     image: '/certs/python-dicoding.pdf',
-    
   },
 ]
