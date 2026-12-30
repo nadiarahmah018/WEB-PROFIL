@@ -78,7 +78,7 @@ export const projects = [
     projectType: 'Tim',
     status: 'Completed',
     category: 'Web',
-    summary: 'Platform layanan masyarakat kampus dengan IT Project Management Charter, rencana proyek, dan analisis kebutuhan sistem.',
+    summary: 'UNMUL Peduli merupakan platform digital berbasis web yang dirancang untuk menghubungkan pemberi dan penerima bantuan di lingkungan Universitas Mulawarman. ',
     features: [
       'Pengajuan & Penawaran Bantuan: Form kebutuhan bantuan (dengan jenis, jumlah, batas waktu, urgensi) dan penawaran bantuan yang bisa diklaim.',
       'Pencarian & Filter: Cari cepat, saring berdasarkan jenis, status, dan urgensi, serta urutkan daftar bantuan.',
